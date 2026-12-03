@@ -2,25 +2,28 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>My Cafe Isometric - Full Edition (Lv.150)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tiệm Cà Phê PHS - Isometric Full Edition (Lv.150)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       background: #1a1817;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
       overflow: hidden;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       touch-action: manipulation;
     }
     #game-wrapper {
       position: relative;
-      width: 100%;
+      width: 100vw;
       max-width: 430px;
-      height: 100vh;
+      height: 100%;
+      height: 100dvh;
       max-height: 860px;
       background: #5ba856;
       box-shadow: 0 12px 40px rgba(0,0,0,0.65);
@@ -33,10 +36,191 @@
       touch-action: none;
     }
 
+    /* TRANG CHỦ (HOME SCREEN) */
+    #home-screen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #fff8e1 0%, #ffe0b2 55%, #ffcc80 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 40;
+      text-align: center;
+    }
+    .home-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #8d6e63;
+      border-radius: 24px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 340px;
+      box-shadow: 0 12px 32px rgba(78, 52, 46, 0.25);
+    }
+    .home-logo {
+      font-size: 50px;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+    }
+    .home-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: #4e342e;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .home-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #795548;
+      margin-bottom: 14px;
+    }
+    .home-save-info {
+      background: #fff3e0;
+      border: 1.5px dashed #ffb300;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #e65100;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .home-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+    .home-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-bottom: 4px solid #1b5e20;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #66bb6a, #388e3c);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.08s;
+    }
+    .home-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .home-btn.btn-tutorial {
+      background: linear-gradient(180deg, #29b6f6, #0288d1);
+      border-bottom-color: #01579b;
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    .home-btn.btn-restart {
+      background: linear-gradient(180deg, #ffa726, #ef6c00);
+      border-bottom-color: #bf360c;
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    /* HỆ THỐNG HƯỚNG DẪN TÂN THỦ (SPOTLIGHT + MŨI TÊN CHỈ DẪN) */
+    #tutorial-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 32;
+      pointer-events: none;
+      display: none;
+    }
+    #tutorial-banner {
+      position: absolute;
+      top: calc(74px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 112px;
+      background: #fffde7;
+      border: 3px solid #ff8f00;
+      border-radius: 16px;
+      padding: 9px 12px;
+      z-index: 38;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      pointer-events: auto;
+    }
+    .tut-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .tut-badge {
+      background: #ff8f00;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .tut-skip-btn {
+      background: #efebe9;
+      color: #5d4037;
+      border: 1px solid #bcaaa4;
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #tut-text {
+      color: #3e2723;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+    /* Căn tâm vòng tròn .tut-ring trùng khít với điểm (left, top) mục tiêu */
+    #tutorial-pointer {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      z-index: 39;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+    }
+    .tut-ring {
+      width: 46px;
+      height: 46px;
+      border: 3px solid #ffca28;
+      border-radius: 50%;
+      box-shadow: 0 0 14px #ffd54f, inset 0 0 8px rgba(255, 213, 79, 0.5);
+      animation: pulseRing 1s infinite ease-in-out;
+    }
+    .tut-arrow-icon {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      font-size: 28px;
+      line-height: 1;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.75));
+      animation: bounceArrowOnly 0.7s infinite ease-in-out;
+    }
+    @keyframes bounceArrowOnly {
+      0%, 100% { transform: translate(-50%, 2px); }
+      50% { transform: translate(-50%, -7px); }
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.94); }
+      50% { transform: scale(1.08); }
+    }
+    .tut-highlight-el {
+  z-index: 37 !important;
+  box-shadow: 0 0 0 4px #ffca28, 0 0 18px rgba(255, 213, 79, 0.95) !important;
+}
+
     /* HUD Trên cùng */
     #hud {
       position: absolute;
-      top: 8px;
+      top: calc(8px + env(safe-area-inset-top, 0px));
       left: 8px;
       right: 8px;
       display: flex;
@@ -49,15 +233,32 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
+    .home-mini-btn {
+      pointer-events: auto;
+      background: #fff8e1;
+      border: 2px solid #8d6e63;
+      border-bottom: 3px solid #5d4037;
+      border-radius: 11px;
+      width: 28px;
+      height: 27px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.22);
+      flex-shrink: 0;
+    }
+    .home-mini-btn:active { transform: translateY(1px); }
     .badge {
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid #8d6e63;
-      border-radius: 18px;
-      padding: 4px 9px;
+      border-radius: 16px;
+      padding: 3px 7px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: #4e342e;
       box-shadow: 0 2px 5px rgba(0,0,0,0.2);
       white-space: nowrap;
@@ -70,27 +271,28 @@
       flex: 1;
       background: rgba(255, 255, 255, 0.96);
       border: 2px solid #6d4c41;
-      border-radius: 18px;
-      padding: 3px 8px;
+      border-radius: 16px;
+      padding: 2px 6px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      min-width: 0;
     }
     .lv-circle {
       background: #ff8f00;
       color: #fff;
       font-weight: 800;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 10px;
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 9px;
       white-space: nowrap;
     }
     .exp-track {
       flex: 1;
-      height: 11px;
+      height: 10px;
       background: #e0e0e0;
-      border-radius: 7px;
+      border-radius: 6px;
       overflow: hidden;
       position: relative;
     }
@@ -106,7 +308,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 800;
       color: #212121;
       text-shadow: 0 0 2px #fff;
@@ -115,15 +317,15 @@
     /* Nút Bảng Đơn Hàng Giao Nhanh */
     #quick-order-btn {
       position: absolute;
-      top: 72px;
-      right: 10px;
+      top: calc(70px + env(safe-area-inset-top, 0px));
+      right: 8px;
       background: linear-gradient(180deg, #ffca28, #ffb300);
       color: #3e2723;
       border: 2px solid #fff;
       border-bottom: 4px solid #e65100;
-      border-radius: 14px;
-      padding: 6px 11px;
-      font-size: 11.5px;
+      border-radius: 13px;
+      padding: 5px 10px;
+      font-size: 11px;
       font-weight: 800;
       z-index: 6;
       box-shadow: 0 3px 8px rgba(0,0,0,0.35);
@@ -131,35 +333,35 @@
     }
     #quick-order-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
 
-    /* THANH 4 DOCK DƯỚI ĐÁY - KHÓA CỨNG KÍCH THƯỚC */
+    /* THANH 4 DOCK DƯỚI ĐÁY - KHÓA CỨNG TRONG KHUNG MÀN HÌNH ĐIỆN THOẠI */
     #controls {
       position: absolute;
-      bottom: 10px;
+      bottom: calc(8px + env(safe-area-inset-bottom, 0px));
       left: 8px;
       right: 8px;
-      height: 56px;
+      height: 52px;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      gap: 5px;
       z-index: 10;
       pointer-events: auto;
     }
     .dock-btn {
       width: 100%;
-      height: 56px;
+      height: 52px;
       min-width: 0;
       border: 2px solid rgba(255,255,255,0.45);
       border-bottom: 4px solid rgba(0,0,0,0.35);
-      border-radius: 14px;
+      border-radius: 13px;
       color: #fff;
       font-weight: 800;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.35);
       transition: transform 0.08s;
       overflow: hidden;
@@ -167,7 +369,7 @@
       text-shadow: 0 1px 2px rgba(0,0,0,0.35);
     }
     .dock-btn:active { transform: translateY(2px); border-bottom-width: 2px; }
-    .dock-icon { font-size: 19px; line-height: 1; }
+    .dock-icon { font-size: 17px; line-height: 1; }
     .dock-staff { background: linear-gradient(180deg, #ab47bc, #7b1fa2); border-bottom-color: #4a148c; }
     .dock-recipe { background: linear-gradient(180deg, #66bb6a, #2e7d32); border-bottom-color: #1b5e20; }
     .dock-ing { background: linear-gradient(180deg, #ffa726, #ef6c00); border-bottom-color: #bf360c; }
@@ -180,15 +382,16 @@
       border: none;
       border-bottom: 3px solid #e65100;
       border-radius: 10px;
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 11px;
       cursor: pointer;
       box-shadow: 0 2px 5px rgba(0,0,0,0.2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
+      flex-shrink: 0;
     }
     .ui-btn:active { transform: translateY(1px); border-bottom-width: 2px; }
     .ui-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -196,22 +399,23 @@
     .btn-green { background: #43a047; border-bottom-color: #1b5e20; }
     .btn-red { background: #e53935; border-bottom-color: #b71c1c; }
     .btn-amber { background: #fb8c00; border-bottom-color: #ef6c00; }
+    .btn-gold { background: #fbc02d; border-bottom-color: #f57f17; color: #3e2723; }
 
     /* Cụm icon tròn nhỏ nổi ngay trên vật phẩm đang đặt / di chuyển */
     #floating-actions {
       position: absolute;
       display: none;
-      gap: 7px;
+      gap: 6px;
       transform: translate(-50%, -100%);
       z-index: 15;
       pointer-events: auto;
     }
     .mini-icon-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       padding: 0;
-      font-size: 15px;
+      font-size: 14px;
       border: 2px solid #fff;
       color: #fff;
       cursor: pointer;
@@ -231,16 +435,16 @@
       border: 2px solid #8d6e63;
       border-radius: 14px;
       padding: 8px 10px;
-      width: 206px;
+      width: 205px;
       transform: translate(-50%, -105%);
       box-shadow: 0 6px 18px rgba(0,0,0,0.45);
       z-index: 17;
       text-align: center;
     }
-    #upgrade-popover h5 { color: #4e342e; font-size: 12px; margin-bottom: 2px; }
-    #upgrade-popover p { color: #6d4c41; font-size: 10.5px; margin-bottom: 6px; line-height: 1.3; }
+    #upgrade-popover h5 { color: #4e342e; font-size: 11.5px; margin-bottom: 2px; }
+    #upgrade-popover p { color: #6d4c41; font-size: 10px; margin-bottom: 6px; line-height: 1.3; }
     .upg-btn-row { display: flex; gap: 6px; width: 100%; }
-    .upg-action-btn { flex: 1; padding: 5px 6px; font-size: 11px; border-radius: 8px; }
+    .upg-action-btn { flex: 1; padding: 5px 6px; font-size: 10.5px; border-radius: 8px; }
 
     /* 2 Nút mũi tên mở rộng 2 hướng */
     .expand-arrow-btn {
@@ -251,11 +455,11 @@
       background: #ff9800;
       border: 2px solid #fff;
       border-bottom: 4px solid #e65100;
-      border-radius: 14px;
-      padding: 6px 10px;
+      border-radius: 13px;
+      padding: 5px 9px;
       color: #fff;
       font-weight: bold;
-      font-size: 11px;
+      font-size: 10.5px;
       transform: translate(-50%, -50%);
       z-index: 16;
       cursor: pointer;
@@ -269,7 +473,7 @@
     }
     #exit-expand-bar {
       position: absolute;
-      bottom: 16px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%);
       display: none;
@@ -279,23 +483,24 @@
     /* Toast thông báo */
     #toast-msg {
       position: absolute;
-      top: 110px;
+      top: calc(155px + env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%);
+      max-width: 92%;
       background: rgba(33, 33, 33, 0.94);
       color: #ffe082;
-      padding: 6px 14px;
-      border-radius: 16px;
-      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 11px;
       font-weight: bold;
       display: none;
-      z-index: 25;
+      z-index: 42;
       pointer-events: none;
-      white-space: nowrap;
+      text-align: center;
       box-shadow: 0 4px 10px rgba(0,0,0,0.3);
     }
 
-    /* Modal Hệ Thống */
+    /* Modal Hệ Thống - Tự co giãn vừa khít màn hình nhỏ */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -303,19 +508,20 @@
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 12px;
-      z-index: 20;
+      padding: 10px;
+      z-index: 35;
     }
     .modal-box {
       background: #fff8e1;
       border: 3px solid #8d6e63;
-      border-radius: 20px;
+      border-radius: 18px;
       width: 100%;
       max-width: 395px;
-      max-height: 80vh;
+      max-height: calc(100dvh - 110px);
+      margin-top: 38px;
       display: flex;
       flex-direction: column;
-      padding: 14px;
+      padding: 12px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.55);
     }
     .modal-header {
@@ -323,14 +529,14 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px dashed #d7ccc8;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
     }
-    .modal-header h3 { color: #4e342e; font-size: 15.5px; }
+    .modal-header h3 { color: #4e342e; font-size: 14.5px; }
     .modal-tabs {
       display: flex;
-      gap: 5px;
-      margin-bottom: 10px;
+      gap: 4px;
+      margin-bottom: 8px;
     }
     .tab-btn {
       flex: 1;
@@ -338,10 +544,10 @@
       color: #4e342e;
       border: none;
       border-bottom: 3px solid #a1887f;
-      border-radius: 10px;
+      border-radius: 9px;
       padding: 6px 4px;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10.5px;
       cursor: pointer;
     }
     .tab-btn.active {
@@ -357,39 +563,40 @@
     .card-item {
       background: #ffffff;
       border: 2px solid #ffe0b2;
-      border-radius: 12px;
-      padding: 9px 10px;
+      border-radius: 11px;
+      padding: 8px 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 7px;
+      margin-bottom: 7px;
     }
     .card-item.rare-card {
       border-color: #ffb300;
       background: #fffdf5;
     }
-    .item-info h4 { color: #4e342e; font-size: 12.5px; margin-bottom: 2px; }
-    .item-info p { color: #6d4c41; font-size: 10.8px; line-height: 1.3; }
+    .item-info { min-width: 0; }
+    .item-info h4 { color: #4e342e; font-size: 12px; margin-bottom: 2px; }
+    .item-info p { color: #6d4c41; font-size: 10.5px; line-height: 1.3; }
 
     /* Khu vực Tự Pha Thử */
     .brew-slots {
       display: flex;
       justify-content: center;
-      gap: 8px;
-      margin: 10px 0;
+      gap: 6px;
+      margin: 8px 0;
     }
     .brew-slot {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       border: 2px dashed #8d6e63;
-      border-radius: 12px;
+      border-radius: 11px;
       background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: bold;
       color: #5d4037;
       text-align: center;
@@ -397,37 +604,48 @@
     }
     .ing-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 8px;
     }
     .ing-chip {
       background: #fff;
       border: 2px solid #bcaaa4;
-      border-radius: 10px;
+      border-radius: 9px;
       color: #3e2723;
       border-bottom-width: 3px;
-      padding: 6px 4px;
-      font-size: 10px;
+      padding: 5px 3px;
+      font-size: 9.5px;
       font-weight: 700;
       cursor: pointer;
     }
     .ing-chip:disabled { opacity: 0.4; cursor: not-allowed; }
     .price-tag-pill {
       display: inline-block;
-      padding: 1px 6px;
-      border-radius: 8px;
-      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 7px;
+      font-size: 9.5px;
       font-weight: bold;
       color: #fff;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
-      padding: 6px 0;
+      padding: 5px 0;
       border-bottom: 1px solid #efebe9;
-      font-size: 12.5px;
+      font-size: 12px;
       color: #4e342e;
+    }
+    .order-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 8px;
+      padding: 5px 7px;
+      margin-top: 5px;
+      font-size: 10.5px;
     }
   </style>
 </head>
@@ -435,9 +653,39 @@
   <div id="game-wrapper">
     <canvas id="gameCanvas"></canvas>
 
+    <!-- LỚP PHỦ MỜ + KHUNG HƯỚNG DẪN TÂN THỦ + MŨI TÊN & VÒNG TRÒN CHỈ DẪN -->
+    <div id="tutorial-backdrop"></div>
+    <div id="tutorial-banner">
+      <div class="tut-header">
+        <span class="tut-badge" id="tut-step-badge">🎓 Hướng Dẫn Tân Thủ (1/7)</span>
+        <button class="tut-skip-btn" onclick="finishTutorialAndStartDay1()">Bỏ qua ➔ Ngày 1</button>
+      </div>
+      <div id="tut-text">Chào mừng bạn đến với Tiệm Cà Phê PHS!</div>
+    </div>
+    <div id="tutorial-pointer">
+      <div class="tut-arrow-icon">👇</div>
+      <div class="tut-ring"></div>
+    </div>
+
+    <!-- TRANG CHỦ (HOME SCREEN) -->
+    <div id="home-screen">
+      <div class="home-card">
+        <div class="home-logo">☕</div>
+        <div class="home-title">TIỆM CÀ PHÊ PHS</div>
+        <div class="home-sub">Quản Lý Quán Cà Phê Isometric • Cấp 1 – 150</div>
+        <div class="home-save-info" id="home-save-info">Đang có dữ liệu: Cấp 1 • Ngày 1</div>
+        <div class="home-btn-group">
+          <button class="home-btn" id="btn-continue-game" onclick="continueSavedGame()">▶️ Chơi Tiếp</button>
+          <button class="home-btn btn-tutorial" onclick="startNewTutorial()">🎓 Hướng Dẫn Tân Thủ</button>
+          <button class="home-btn btn-restart" onclick="confirmRestartGame()">🔄 Chơi Lại Từ Đầu</button>
+        </div>
+      </div>
+    </div>
+
     <!-- HUD Trên cùng -->
     <div id="hud">
       <div class="hud-row">
+        <button class="home-mini-btn" onclick="returnToHomeScreen()" title="Về Trang Chủ">🏠</button>
         <div class="exp-box">
           <span class="lv-circle" id="level-badge">Cấp 1</span>
           <div class="exp-track">
@@ -459,18 +707,19 @@
 
     <!-- Thanh 4 Dock dưới đáy -->
     <div id="controls">
-      <button class="dock-btn dock-staff" onclick="openModal('staff')"><span class="dock-icon">👨‍🍳</span>Nhân Viên</button>
-      <button class="dock-btn dock-recipe" onclick="openModal('recipes')"><span class="dock-icon">📖</span>Công Thức</button>
-      <button class="dock-btn dock-ing" onclick="openModal('ingredients')"><span class="dock-icon">📦</span>Nguyên Liệu</button>
-      <button class="dock-btn dock-store" onclick="openModal('store')"><span class="dock-icon">🛒</span>Cửa Hàng</button>
+      <button class="dock-btn dock-staff" id="dock-btn-staff" onclick="openModal('staff')"><span class="dock-icon">👨‍🍳</span>Nhân Viên</button>
+      <button class="dock-btn dock-recipe" id="dock-btn-recipes" onclick="openModal('recipes')"><span class="dock-icon">📖</span>Công Thức</button>
+      <button class="dock-btn dock-ing" id="dock-btn-ingredients" onclick="openModal('ingredients')"><span class="dock-icon">📦</span>Nguyên Liệu</button>
+      <button class="dock-btn dock-store" id="dock-btn-store" onclick="openModal('store')"><span class="dock-icon">🛒</span>Cửa Hàng</button>
     </div>
 
-    <!-- Cụm icon nổi khi đặt hoặc di chuyển (Xoay / Cất Kho / Đặt Xuống / Hủy) -->
+    <!-- Cụm icon nổi khi đặt hoặc di chuyển -->
     <div id="floating-actions">
       <button class="mini-icon-btn btn-blue" id="rotate-place-btn" onclick="rotatePlacingItem()" title="Xoay hướng">🔄</button>
       <button class="mini-icon-btn btn-amber" id="stash-place-btn" onclick="stashPlacingItem()" title="Cất vào kho (5 Xu)">📦</button>
+      <button class="mini-icon-btn btn-gold" id="sell-place-btn" onclick="sellPlacingItem()" title="Bán nhận 50% giá">💰</button>
       <button class="mini-icon-btn btn-green" id="confirm-place-btn" onclick="confirmPlacement()" title="Đặt xuống">✅</button>
-      <button class="mini-icon-btn btn-red" onclick="cancelPlacement()" title="Hủy">❌</button>
+      <button class="mini-icon-btn btn-red" id="cancel-place-btn" onclick="cancelPlacement()" title="Hủy">❌</button>
     </div>
 
     <!-- Popover Nâng cấp Bàn / Máy -->
@@ -485,11 +734,11 @@
 
     <!-- 2 Nút mũi tên mở rộng 2 hướng -->
     <button id="arrow-expand-col" class="expand-arrow-btn" onclick="expandDirection('col')">
-      <span style="font-size:17px;">↘️</span>
+      <span style="font-size:16px;">↘️</span>
       <span id="price-expand-col">+2 Ô (240 Xu)</span>
     </button>
     <button id="arrow-expand-row" class="expand-arrow-btn" onclick="expandDirection('row')">
-      <span style="font-size:17px;">↙️</span>
+      <span style="font-size:16px;">↙️</span>
       <span id="price-expand-row">+2 Ô (240 Xu)</span>
     </button>
 
@@ -513,7 +762,7 @@
 
     <!-- Modal Tổng Kết Cuối Ngày -->
     <div id="dayend-modal" class="modal-overlay">
-      <div class="modal-box">
+      <div class="modal-box" style="margin-top:0;">
         <div class="modal-header">
           <h3 id="de-title">🌙 Tổng Kết Ngày 1</h3>
         </div>
@@ -522,17 +771,42 @@
       </div>
     </div>
 
+    <!-- Modal Hoàn Thành Hướng Dẫn Tân Thủ -->
+    <div id="tutdone-modal" class="modal-overlay" style="z-index: 46;">
+      <div class="modal-box" style="text-align:center; border-color:#2e7d32; margin-top:0;">
+        <h3 style="color:#2e7d32; font-size:18px; margin-bottom:8px;">🎓 HOÀN THÀNH HƯỚNG DẪN!</h3>
+        <p style="font-size:12px; color:#4e342e; margin-bottom:14px; line-height:1.45;">
+          Bạn đã nắm vững toàn bộ thao tác vận hành quán:<br>
+          <b>Nhập nguyên liệu • Tap ghi đơn • Tap giảm 1/4 TG máy (tối đa 2 lần) • Quét rác • Pha đơn giao hàng!</b><br><br>
+          Bây giờ quán sẽ được đặt lại từ đầu để bạn chính thức bước vào <b>Ngày 1</b>!
+        </p>
+        <button class="ui-btn btn-green" style="width:100%; padding:10px; font-size:13px;" onclick="finishTutorialAndStartDay1()">🚀 Bắt Đầu Ngày 1 Ngay</button>
+      </div>
+    </div>
+
     <!-- Modal Lên Cấp -->
     <div id="levelup-modal" class="modal-overlay">
-      <div class="modal-box" style="text-align:center; border-color:#ff8f00;">
-        <h3 style="color:#e65100; font-size:21px; margin-bottom:6px;" id="lu-title">🎉 LÊN CẤP 2!</h3>
-        <p style="font-size:12px; color:#5d4037; margin-bottom:12px;">Quán cà phê của bạn ngày càng nổi tiếng!</p>
-        <div style="display:flex; justify-content:center; gap:10px; margin-bottom:12px;">
-          <div style="background:#fff; border:2px solid #ffe082; border-radius:10px; padding:8px 12px; font-weight:bold; font-size:13px;" id="lu-coins">💰 +200 Xu</div>
-          <div style="background:#fff; border:2px solid #81d4fa; border-radius:10px; padding:8px 12px; font-weight:bold; font-size:13px;" id="lu-gems">💎 +5 Kim Cương</div>
+      <div class="modal-box" style="text-align:center; border-color:#ff8f00; margin-top:0;">
+        <h3 style="color:#e65100; font-size:20px; margin-bottom:6px;" id="lu-title">🎉 LÊN CẤP 2!</h3>
+        <p style="font-size:11.5px; color:#5d4037; margin-bottom:10px;">Quán cà phê của bạn ngày càng nổi tiếng!</p>
+        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+          <div style="background:#fff; border:2px solid #ffe082; border-radius:10px; padding:7px 10px; font-weight:bold; font-size:12.5px;" id="lu-coins">💰 +85 Xu</div>
+          <div style="background:#fff; border:2px solid #81d4fa; border-radius:10px; padding:7px 10px; font-weight:bold; font-size:12.5px;" id="lu-gems">💎 +1 Kim Cương</div>
         </div>
-        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:10px; padding:8px; font-size:11.5px; color:#2e7d32; font-weight:600; margin-bottom:12px;" id="lu-unlock"></div>
+        <div style="background:#e8f5e9; border:1px solid #a5d6a7; border-radius:10px; padding:8px; font-size:11px; color:#2e7d32; font-weight:600; margin-bottom:12px;" id="lu-unlock"></div>
         <button class="ui-btn btn-green" style="width:100%;" onclick="document.getElementById('levelup-modal').style.display='none'">Nhận Thưởng</button>
+      </div>
+    </div>
+
+    <!-- Modal Xác Nhận Chơi Lại -->
+    <div id="confirm-modal" class="modal-overlay" style="z-index: 45;">
+      <div class="modal-box" style="text-align:center; margin-top:0;">
+        <h3 style="color:#d84315; font-size:16.5px; margin-bottom:8px;" id="cf-title">⚠️ Xác Nhận</h3>
+        <p style="font-size:12px; color:#4e342e; margin-bottom:14px; line-height:1.4;" id="cf-desc"></p>
+        <div style="display:flex; gap:10px;">
+          <button class="ui-btn btn-red" style="flex:1; padding:9px;" id="cf-yes-btn">Đồng Ý</button>
+          <button class="ui-btn btn-blue" style="flex:1; padding:9px;" onclick="document.getElementById('confirm-modal').style.display='none'">Hủy</button>
+        </div>
       </div>
     </div>
   </div>
@@ -548,10 +822,13 @@ const TILE_H = 28;
 const DOOR_COL = 4;
 const DOOR_ROW = 2;
 const MAX_LEVEL = 150;
-const DAY_DURATION_SEC = 150;
+// 1 ngày = 3 phút = 180 giây
+const DAY_DURATION_SEC = 180;
 const HOLD_DURATION = 0.5;
 const MAX_WAIT_OUTSIDE = 2.0;
 const MAX_OUTSIDE_QUEUE = 3;
+const MAX_ACTIVE_TAP_PER_CUP = 2;
+const WORKER_STUN_DURATION = 2.0;
 
 // --- DỮ LIỆU NGUYÊN LIỆU THƯỜNG & 5 LOẠI LÁ HIẾM ---
 const INGREDIENTS = {
@@ -577,61 +854,60 @@ const INGREDIENTS = {
 
 const RARE_LEAF_IDS = ['mint', 'matcha', 'rosemary', 'stevia', 'lavender'];
 
-// --- 12 THIẾT BỊ ĐỘC LẬP CÓ KỆ ĐẾ RIÊNG ---
+// --- 12 THIẾT BỊ ĐỘC LẬP ---
 const MACHINE_DEFS = {
-  espresso: { id: 'espresso', name: 'Máy Pha Espresso',    unlockLv: 1,  basePrice: 150,  baseTime: 2.6, ingId: 'coffee',   desc: 'Chiết xuất Espresso đậm đặc' },
-  tea:      { id: 'tea',      name: 'Bình Ủ Trà Đồng',     unlockLv: 1,  basePrice: 140,  baseTime: 2.3, ingId: 'tea',      desc: 'Ủ trà đen & nước nóng' },
-  milk:     { id: 'milk',     name: 'Tủ Sữa & Đánh Bọt',   unlockLv: 3,  basePrice: 260,  baseTime: 2.1, ingId: 'milk',     desc: 'Sữa tươi & bọt sữa mịn' },
-  ice:      { id: 'ice',      name: 'Máy Làm Đá Viên',     unlockLv: 5,  basePrice: 340,  baseTime: 1.6, ingId: 'ice',      desc: 'Cung cấp đá viên tinh khiết' },
-  cream:    { id: 'cream',    name: 'Tủ Kem & Siro',       unlockLv: 7,  basePrice: 520,  baseTime: 2.5, ingId: 'cream',    desc: 'Kem Vani, Socola & Siro' },
-  blender:  { id: 'blender',  name: 'Máy Xay Sinh Tố',     unlockLv: 10, basePrice: 780,  baseTime: 2.8, ingId: 'ice',      desc: 'Xay đồ uống đá xay mịn' },
-  pastry:   { id: 'pastry',   name: 'Tủ Bánh Ngọt 2 Tầng', unlockLv: 12, basePrice: 950,  baseTime: 1.7, ingId: 'pastry',   desc: 'Trưng bày Croissant & Tiramisu' },
-  americano:{ id: 'americano',name: 'Máy Pha Phin Mỹ',     unlockLv: 18, basePrice: 1250, baseTime: 2.4, ingId: 'drip',     desc: 'Cà phê lọc Americano & Cold Brew' },
-  whip:     { id: 'whip',     name: 'Máy Kem Tươi Phủ',    unlockLv: 28, basePrice: 1650, baseTime: 2.0, ingId: 'whipping', desc: 'Kem tươi xoắn ốc & Milkfoam' },
-  juicer:   { id: 'juicer',   name: 'Máy Ép Trái Cây',     unlockLv: 42, basePrice: 2200, baseTime: 2.3, ingId: 'fruit',    desc: 'Nước ép cam & trà trái cây tươi' },
-  cocoa:    { id: 'cocoa',    name: 'Máy Socola Nóng',     unlockLv: 60, basePrice: 2900, baseTime: 2.6, ingId: 'cocoa',    desc: 'Khuấy ca cao & socola nóng sánh' },
-  donut:    { id: 'donut',    name: 'Tủ Donut & Tart',     unlockLv: 85, basePrice: 3800, baseTime: 1.8, ingId: 'donut',    desc: 'Bánh Donut phủ đường & Tart trứng' }
+  espresso: { id: 'espresso', name: 'Máy Pha Espresso',    unlockLv: 1,  basePrice: 150,   baseTime: 5.2, ingId: 'coffee',   desc: 'Chiết xuất Espresso đậm đặc (5.2s)' },
+  tea:      { id: 'tea',      name: 'Bình Ủ Trà Đồng',     unlockLv: 1,  basePrice: 160,   baseTime: 3.5, ingId: 'tea',      desc: 'Ủ trà đen & nước nóng (3.5s)' },
+  milk:     { id: 'milk',     name: 'Tủ Sữa & Đánh Bọt',   unlockLv: 4,  basePrice: 380,   baseTime: 4.5, ingId: 'milk',     desc: 'Sữa tươi & bọt sữa mịn (4.5s)' },
+  ice:      { id: 'ice',      name: 'Máy Làm Đá Viên',     unlockLv: 9,  basePrice: 680,   baseTime: 2.5, ingId: 'ice',      desc: 'Cung cấp đá viên tinh khiết (2.5s)' },
+  cream:    { id: 'cream',    name: 'Tủ Kem & Siro',       unlockLv: 15, basePrice: 1250,  baseTime: 5.5, ingId: 'cream',    desc: 'Kem Vani, Socola & Siro (5.5s)' },
+  pastry:   { id: 'pastry',   name: 'Tủ Bánh Ngọt 2 Tầng', unlockLv: 22, basePrice: 2200,  baseTime: 2.8, ingId: 'pastry',   desc: 'Trưng bày Croissant & Tiramisu (2.8s)' },
+  blender:  { id: 'blender',  name: 'Máy Xay Sinh Tố',     unlockLv: 30, basePrice: 3600,  baseTime: 7.8, ingId: 'ice',      desc: 'Xay đồ uống đá xay mịn (7.8s)' },
+  americano:{ id: 'americano',name: 'Máy Pha Phin Mỹ',     unlockLv: 42, basePrice: 5500,  baseTime: 6.5, ingId: 'drip',     desc: 'Cà phê lọc Americano & Cold Brew (6.5s)' },
+  whip:     { id: 'whip',     name: 'Máy Kem Tươi Phủ',    unlockLv: 55, basePrice: 8200,  baseTime: 4.8, ingId: 'whipping', desc: 'Kem tươi xoắn ốc & Milkfoam (4.8s)' },
+  juicer:   { id: 'juicer',   name: 'Máy Ép Trái Cây',     unlockLv: 68, basePrice: 12000, baseTime: 7.0, ingId: 'fruit',    desc: 'Nước ép cam & trà trái cây tươi (7.0s)' },
+  cocoa:    { id: 'cocoa',    name: 'Máy Socola Nóng',     unlockLv: 82, basePrice: 17500, baseTime: 8.5, ingId: 'cocoa',    desc: 'Khuấy ca cao & socola nóng sánh (8.5s)' },
+  donut:    { id: 'donut',    name: 'Tủ Donut & Tart',     unlockLv: 96, basePrice: 24000, baseTime: 3.0, ingId: 'donut',    desc: 'Bánh Donut phủ đường & Tart trứng (3.0s)' }
 };
 
-// --- 33 CÔNG THỨC (28 MÓN CHUẨN + 5 MÓN LÁ HIẾM KẾT HỢP TỪ 4 NGUYÊN LIỆU TRỞ LÊN) ---
+// --- 33 CÔNG THỨC ---
 const RECIPES = [
   { id: 'r1',  name: 'Espresso',             tier: 1, unlockLv: 1,  ings: ['coffee'], machines: ['espresso'], isRareDish: false },
   { id: 'r2',  name: 'Trà Đen Nóng',         tier: 1, unlockLv: 1,  ings: ['tea'], machines: ['tea'], isRareDish: false },
-  { id: 'r3',  name: 'Cà Phê Đen Đá',        tier: 1, unlockLv: 5,  ings: ['coffee', 'ice'], machines: ['espresso', 'ice'], isRareDish: false },
-  { id: 'r4',  name: 'Trà Đá Mát Lạnh',      tier: 1, unlockLv: 5,  ings: ['tea', 'ice'], machines: ['tea', 'ice'], isRareDish: false },
-  { id: 'r5',  name: 'Cà Phê Sữa Nóng',      tier: 1, unlockLv: 3,  ings: ['coffee', 'milk'], machines: ['espresso', 'milk'], isRareDish: false },
-  { id: 'r6',  name: 'Cappuccino',           tier: 1, unlockLv: 3,  ings: ['coffee', 'milk', 'milk'], machines: ['espresso', 'milk'], isRareDish: false },
-  { id: 'r7',  name: 'Trà Sữa Truyền Thống', tier: 1, unlockLv: 3,  ings: ['tea', 'milk'], machines: ['tea', 'milk'], isRareDish: false },
-  { id: 'r8',  name: 'Trà Chanh Mật Ong',    tier: 1, unlockLv: 7,  ings: ['tea', 'syrup'], machines: ['tea', 'cream'], isRareDish: false },
-  { id: 'r9',  name: 'Bạc Xỉu Đá',           tier: 1, unlockLv: 5,  ings: ['coffee', 'milk', 'ice'], machines: ['espresso', 'milk', 'ice'], isRareDish: false },
-  { id: 'r10', name: 'Trà Sữa Đá',           tier: 1, unlockLv: 5,  ings: ['tea', 'milk', 'ice'], machines: ['tea', 'milk', 'ice'], isRareDish: false },
+  { id: 'r3',  name: 'Cà Phê Đen Đá',        tier: 1, unlockLv: 9,  ings: ['coffee', 'ice'], machines: ['espresso', 'ice'], isRareDish: false },
+  { id: 'r4',  name: 'Trà Đá Mát Lạnh',      tier: 1, unlockLv: 9,  ings: ['tea', 'ice'], machines: ['tea', 'ice'], isRareDish: false },
+  { id: 'r5',  name: 'Cà Phê Sữa Nóng',      tier: 1, unlockLv: 4,  ings: ['coffee', 'milk'], machines: ['espresso', 'milk'], isRareDish: false },
+  { id: 'r6',  name: 'Cappuccino',           tier: 1, unlockLv: 4,  ings: ['coffee', 'milk', 'milk'], machines: ['espresso', 'milk'], isRareDish: false },
+  { id: 'r7',  name: 'Trà Sữa Truyền Thống', tier: 1, unlockLv: 4,  ings: ['tea', 'milk'], machines: ['tea', 'milk'], isRareDish: false },
+  { id: 'r8',  name: 'Trà Chanh Mật Ong',    tier: 1, unlockLv: 15, ings: ['tea', 'syrup'], machines: ['tea', 'cream'], isRareDish: false },
+  { id: 'r9',  name: 'Bạc Xỉu Đá',           tier: 1, unlockLv: 9,  ings: ['coffee', 'milk', 'ice'], machines: ['espresso', 'milk', 'ice'], isRareDish: false },
+  { id: 'r10', name: 'Trà Sữa Đá',           tier: 1, unlockLv: 9,  ings: ['tea', 'milk', 'ice'], machines: ['tea', 'milk', 'ice'], isRareDish: false },
 
-  { id: 'r11', name: 'Caramel Macchiato',    tier: 2, unlockLv: 7,  ings: ['coffee', 'milk', 'syrup'], machines: ['espresso', 'milk', 'cream'], isRareDish: false },
-  { id: 'r12', name: 'Mocha Socola',         tier: 2, unlockLv: 7,  ings: ['coffee', 'milk', 'cream'], machines: ['espresso', 'milk', 'cream'], isRareDish: false },
-  { id: 'r13', name: 'Affogato Cà Phê Kem',  tier: 2, unlockLv: 7,  ings: ['coffee', 'cream'], machines: ['espresso', 'cream'], isRareDish: false },
-  { id: 'r14', name: 'Trà Đào Nhiệt Đới',    tier: 2, unlockLv: 7,  ings: ['tea', 'ice', 'syrup'], machines: ['tea', 'ice', 'cream'], isRareDish: false },
-  { id: 'r15', name: 'Trà Sữa Kem Vani',     tier: 2, unlockLv: 8,  ings: ['tea', 'milk', 'cream'], machines: ['tea', 'milk', 'cream'], isRareDish: false },
-  { id: 'r16', name: 'Sữa Tươi Caramel Đá',  tier: 2, unlockLv: 8,  ings: ['milk', 'ice', 'syrup'], machines: ['milk', 'ice', 'cream'], isRareDish: false },
-  { id: 'r17', name: 'Kem Ly Vani Socola',   tier: 2, unlockLv: 8,  ings: ['cream', 'syrup'], machines: ['cream'], isRareDish: false },
-  { id: 'r18', name: 'Bánh Croissant Bơ',    tier: 2, unlockLv: 12, ings: ['pastry'], machines: ['pastry'], isRareDish: false },
-  { id: 'r19', name: 'Combo Cà Phê & Bánh',  tier: 2, unlockLv: 12, ings: ['coffee', 'pastry'], machines: ['espresso', 'pastry'], isRareDish: false },
-  { id: 'r20', name: 'Combo Trà Chiều',      tier: 2, unlockLv: 12, ings: ['tea', 'pastry'], machines: ['tea', 'pastry'], isRareDish: false },
+  { id: 'r11', name: 'Caramel Macchiato',    tier: 2, unlockLv: 15, ings: ['coffee', 'milk', 'syrup'], machines: ['espresso', 'milk', 'cream'], isRareDish: false },
+  { id: 'r12', name: 'Mocha Socola',         tier: 2, unlockLv: 15, ings: ['coffee', 'milk', 'cream'], machines: ['espresso', 'milk', 'cream'], isRareDish: false },
+  { id: 'r13', name: 'Affogato Cà Phê Kem',  tier: 2, unlockLv: 15, ings: ['coffee', 'cream'], machines: ['espresso', 'cream'], isRareDish: false },
+  { id: 'r14', name: 'Trà Đào Nhiệt Đới',    tier: 2, unlockLv: 15, ings: ['tea', 'ice', 'syrup'], machines: ['tea', 'ice', 'cream'], isRareDish: false },
+  { id: 'r15', name: 'Trà Sữa Kem Vani',     tier: 2, unlockLv: 16, ings: ['tea', 'milk', 'cream'], machines: ['tea', 'milk', 'cream'], isRareDish: false },
+  { id: 'r16', name: 'Sữa Tươi Caramel Đá',  tier: 2, unlockLv: 16, ings: ['milk', 'ice', 'syrup'], machines: ['milk', 'ice', 'cream'], isRareDish: false },
+  { id: 'r17', name: 'Kem Ly Vani Socola',   tier: 2, unlockLv: 16, ings: ['cream', 'syrup'], machines: ['cream'], isRareDish: false },
+  { id: 'r18', name: 'Bánh Croissant Bơ',    tier: 2, unlockLv: 22, ings: ['pastry'], machines: ['pastry'], isRareDish: false },
+  { id: 'r19', name: 'Combo Cà Phê & Bánh',  tier: 2, unlockLv: 22, ings: ['coffee', 'pastry'], machines: ['espresso', 'pastry'], isRareDish: false },
+  { id: 'r20', name: 'Combo Trà Chiều',      tier: 2, unlockLv: 22, ings: ['tea', 'pastry'], machines: ['tea', 'pastry'], isRareDish: false },
 
-  { id: 'r21', name: 'Americano Phin Mỹ',    tier: 3, unlockLv: 18, ings: ['drip', 'ice'], machines: ['americano', 'ice'], isRareDish: false },
-  { id: 'r22', name: 'Trà Sữa Kem Tươi Phủ', tier: 3, unlockLv: 28, ings: ['tea', 'milk', 'whipping'], machines: ['tea', 'milk', 'whip'], isRareDish: false },
-  { id: 'r23', name: 'Nước Ép Cam Tươi',     tier: 3, unlockLv: 42, ings: ['fruit', 'ice'], machines: ['juicer', 'ice'], isRareDish: false },
-  { id: 'r24', name: 'Trà Trái Cây Nhiệt Đới',tier: 3, unlockLv: 42, ings: ['tea', 'fruit', 'ice'], machines: ['tea', 'juicer', 'ice'], isRareDish: false },
-  { id: 'r25', name: 'Ca Cao Kem Tươi Nóng', tier: 3, unlockLv: 60, ings: ['cocoa', 'milk', 'whipping'], machines: ['cocoa', 'milk', 'whip'], isRareDish: false },
-  { id: 'r26', name: 'Bánh Tiramisu Ý',      tier: 3, unlockLv: 13, ings: ['coffee', 'cream', 'pastry'], machines: ['espresso', 'cream', 'pastry'], isRareDish: false },
-  { id: 'r27', name: 'Set Donut & Cà Phê',   tier: 3, unlockLv: 85, ings: ['drip', 'donut'], machines: ['americano', 'donut'], isRareDish: false },
-  { id: 'r28', name: 'Tiệc Tart Hoàng Gia',  tier: 3, unlockLv: 85, ings: ['cocoa', 'whipping', 'donut'], machines: ['cocoa', 'whip', 'donut'], isRareDish: false },
+  { id: 'r21', name: 'Americano Phin Mỹ',    tier: 3, unlockLv: 42, ings: ['drip', 'ice'], machines: ['americano', 'ice'], isRareDish: false },
+  { id: 'r22', name: 'Trà Sữa Kem Tươi Phủ', tier: 3, unlockLv: 55, ings: ['tea', 'milk', 'whipping'], machines: ['tea', 'milk', 'whip'], isRareDish: false },
+  { id: 'r23', name: 'Nước Ép Cam Tươi',     tier: 3, unlockLv: 68, ings: ['fruit', 'ice'], machines: ['juicer', 'ice'], isRareDish: false },
+  { id: 'r24', name: 'Trà Trái Cây Nhiệt Đới',tier: 3, unlockLv: 68, ings: ['tea', 'fruit', 'ice'], machines: ['tea', 'juicer', 'ice'], isRareDish: false },
+  { id: 'r25', name: 'Ca Cao Kem Tươi Nóng', tier: 3, unlockLv: 82, ings: ['cocoa', 'milk', 'whipping'], machines: ['cocoa', 'milk', 'whip'], isRareDish: false },
+  { id: 'r26', name: 'Bánh Tiramisu Ý',      tier: 3, unlockLv: 24, ings: ['coffee', 'cream', 'pastry'], machines: ['espresso', 'cream', 'pastry'], isRareDish: false },
+  { id: 'r27', name: 'Set Donut & Cà Phê',   tier: 3, unlockLv: 96, ings: ['drip', 'donut'], machines: ['americano', 'donut'], isRareDish: false },
+  { id: 'r28', name: 'Tiệc Tart Hoàng Gia',  tier: 3, unlockLv: 96, ings: ['cocoa', 'whipping', 'donut'], machines: ['cocoa', 'whip', 'donut'], isRareDish: false },
 
-  // 5 Món Đặc Biệt từ 5 Loại Lá Hiếm (Kết hợp đủ 4 nguyên liệu trở lên!)
-  { id: 'sp1', name: 'Mocha Bạc Hà Đá Xay',    tier: 3, unlockLv: 7, ings: ['coffee', 'milk', 'ice', 'mint'],     machines: ['espresso', 'milk', 'ice'], isRareDish: true },
-  { id: 'sp2', name: 'Matcha Kem Tuyết Hoàng Gia', tier: 3, unlockLv: 7, ings: ['tea', 'milk', 'ice', 'matcha'],     machines: ['tea', 'milk', 'ice'], isRareDish: true },
-  { id: 'sp3', name: 'Trà Đào Hương Thảo Đá',  tier: 3, unlockLv: 7, ings: ['tea', 'ice', 'syrup', 'rosemary'],   machines: ['tea', 'ice', 'cream'], isRareDish: true },
-  { id: 'sp4', name: 'Hồng Trà Cỏ Ngọt Kem',   tier: 3, unlockLv: 8, ings: ['tea', 'milk', 'cream', 'stevia'],    machines: ['tea', 'milk', 'cream'], isRareDish: true },
-  { id: 'sp5', name: 'Latte Oải Hương Caramel',tier: 3, unlockLv: 8, ings: ['coffee', 'milk', 'syrup', 'lavender'],machines: ['espresso', 'milk', 'cream'], isRareDish: true }
+  { id: 'sp1', name: 'Mocha Bạc Hà Đá Xay',       tier: 3, unlockLv: 9,  ings: ['coffee', 'milk', 'ice', 'mint'],      machines: ['espresso', 'milk', 'ice'], isRareDish: true },
+  { id: 'sp2', name: 'Matcha Kem Tuyết Hoàng Gia',tier: 3, unlockLv: 9,  ings: ['tea', 'milk', 'ice', 'matcha'],       machines: ['tea', 'milk', 'ice'], isRareDish: true },
+  { id: 'sp3', name: 'Trà Đào Hương Thảo Đá',     tier: 3, unlockLv: 15, ings: ['tea', 'ice', 'syrup', 'rosemary'],    machines: ['tea', 'ice', 'cream'], isRareDish: true },
+  { id: 'sp4', name: 'Hồng Trà Cỏ Ngọt Kem',      tier: 3, unlockLv: 15, ings: ['tea', 'milk', 'cream', 'stevia'],     machines: ['tea', 'milk', 'cream'], isRareDish: true },
+  { id: 'sp5', name: 'Latte Oải Hương Caramel',   tier: 3, unlockLv: 15, ings: ['coffee', 'milk', 'syrup', 'lavender'],machines: ['espresso', 'milk', 'cream'], isRareDish: true }
 ];
 
 function getRecipeBaseCost(r) {
@@ -642,7 +918,7 @@ function getRecipeRecommendedPrice(r) {
   return Math.round(getRecipeBaseCost(r) * mult);
 }
 
-// --- MỐC MỞ SỐ BÀN TRẢI ĐỀU ĐẾN LV.100 (12 BÀN ĐÔI + 7 BÀN BỐN) ---
+// --- MỐC MỞ SỐ BÀN TRẢI ĐỀU ĐẾN LV.100 ---
 const DOUBLE_TABLE_UNLOCK_LVS = [1, 3, 5, 12, 20, 28, 37, 47, 58, 70, 84, 100];
 const QUAD_TABLE_UNLOCK_LVS   = [7, 18, 32, 48, 65, 82, 98];
 
@@ -696,6 +972,10 @@ const EAT_QUOTES_GOOD = ['Cà phê đậm vị thật!', 'Quán decor xinh quá!
 const EAT_QUOTES_PRICEY = ['Ngon nhưng hơi chát...', 'Giá tăng rồi à?', 'Hơi đắt một xíu...'];
 
 // --- BIẾN TRẠNG THÁI CHÍNH ---
+let isOnHomeScreen = true;
+let isTutorialMode = false;
+let tutorialStep = 0;
+
 let money = 600;
 let gems = 20;
 let level = 1;
@@ -707,7 +987,7 @@ let isDayEnded = false;
 let dailyStats = { revenue: 0, tips: 0, served: 0, vipServed: 0 };
 
 let maxCol = 8;
-let maxRow = 8;
+let maxRow = 9;
 const MAX_LIMIT_COORD = 20;
 let colExpandCount = 0;
 let rowExpandCount = 0;
@@ -715,10 +995,10 @@ let rowExpandCount = 0;
 let isExpandMode = false;
 let selectedObjectForUpgrade = null;
 
-// Kho nguyên liệu
+// Kho nguyên liệu (Khởi đầu bằng 0 hết - người chơi tự mua)
 const inventory = {
-  coffee: 25, tea: 25, milk: 15, ice: 15, syrup: 10, cream: 10, pastry: 10,
-  drip: 10, whipping: 10, fruit: 10, cocoa: 10, donut: 10,
+  coffee: 0, tea: 0, milk: 0, ice: 0, syrup: 0, cream: 0, pastry: 0,
+  drip: 0, whipping: 0, fruit: 0, cocoa: 0, donut: 0,
   mint: 0, matcha: 0, rosemary: 0, stevia: 0, lavender: 0
 };
 
@@ -733,21 +1013,18 @@ const machineBrewCounts = {
 
 const tables = [];
 const seats = [];
-// Bàn Đảo Trung Chuyển: Đúng 1x1 ô!
 const islandCounters = [];
-// Máy độc lập có bàn đế riêng: 1x1 ô!
 const machines = [];
-// Kho đồ đã cất vào (miễn phí khi lấy ra đặt lại)
-const storedFurniture = []; // { id, kind: 'table'|'machine'|'island', data }
+const storedFurniture = [];
+const floorTrash = [];
 
 let nextEntityId = 1;
 
-// Nhân viên thuê + Chủ quán (Mỗi người là 1 thực thể di chuyển độc lập với chỉ số sao riêng!)
-const hiredStaff = []; // { id, name, role: 'waiter'|'barista', stars, wage, stamina, maxStamina }
+const hiredStaff = [];
 let candidatePool = [];
 let quickOrders = [];
+let quickOrderRefreshTimer = 0;
 
-// Danh sách các nhân vật đang làm việc trực tiếp trên bản đồ (bao gồm Chủ Quán mặc định + từng nhân viên đã thuê)
 const workerEntities = [];
 const activeOrders = [];
 
@@ -764,29 +1041,215 @@ let toastTimeout = null;
 const holdState = { obj: null, kind: null, timer: 0, startX: 0, startY: 0 };
 const floatingTexts = [];
 
-// --- CÔNG THỨC CÂN BẰNG KINH TẾ & EXP ---
+// --- HỆ THỐNG HƯỚNG DẪN TÂN THỦ (7 BƯỚC TRỰC QUAN) ---
+const TUTORIAL_STEPS = [
+  { step: 1, text: 'Bước 1/7: Kho nguyên liệu đang trống (0). Hãy bấm vào nút "📦 Nguyên Liệu" ở thanh dưới cùng!' },
+  { step: 2, text: 'Bước 2/7: Bấm nút "+10 (80 Xu)" để nhập lô Hạt Espresso đầu tiên cho quán!' },
+  { step: 3, text: 'Bước 3/7: Vị khách đầu tiên đã ngồi vào bàn và giơ tay (✋)! Hãy chạm trực tiếp vào vị khách đó để chốt đơn ngay!' },
+  { step: 4, text: 'Bước 4/7: Máy Espresso đang pha chế! Hãy chạm tay vào chiếc Máy Espresso để giảm ngay 1/4 (25%) thời gian pha (tối đa 2 lần/cốc)!' },
+  { step: 5, text: 'Bước 5/7: Có rác rơi trên lối đi! Nếu không dọn, nhân viên dẫm phải sẽ bị choáng 2 giây & đổ đồ. Hãy chạm vào mẩu rác để quét sạch!' },
+  { step: 6, text: 'Bước 6/7: Bấm vào nút "📋 Đơn Hàng" ở góc phải trên để nhận đơn giao hàng kiếm thêm Xu & EXP!' },
+  { step: 7, text: 'Bước 7/7: Bấm "Pha Vào Hộp" để tự tay làm món giao hàng trên máy rảnh!' }
+];
+
+function clearTutorialHighlights() {
+  document.querySelectorAll('.tut-highlight-el').forEach(el => el.classList.remove('tut-highlight-el'));
+  const quickBtn = document.getElementById('quick-order-btn');
+  if (quickBtn) quickBtn.style.zIndex = '6';
+}
+
+function advanceTutorial(nextStep) {
+  if (!isTutorialMode) return;
+  tutorialStep = nextStep;
+  clearTutorialHighlights();
+
+  const backdrop = document.getElementById('tutorial-backdrop');
+  const banner = document.getElementById('tutorial-banner');
+  const ptr = document.getElementById('tutorial-pointer');
+  const stepBadge = document.getElementById('tut-step-badge');
+  const tutText = document.getElementById('tut-text');
+
+  if (nextStep > 7) {
+    backdrop.style.display = 'none';
+    banner.style.display = 'none';
+    ptr.style.display = 'none';
+    document.getElementById('tutdone-modal').style.display = 'flex';
+    return;
+  }
+
+  backdrop.style.display = 'block';
+  banner.style.display = 'block';
+  ptr.style.display = 'flex';
+
+  const cfg = TUTORIAL_STEPS[nextStep - 1];
+  stepBadge.innerText = `🎓 Hướng Dẫn Tân Thủ (${nextStep}/7)`;
+  tutText.innerText = cfg.text;
+
+  if (nextStep === 1) {
+    const el = document.getElementById('dock-btn-ingredients');
+    el.classList.add('tut-highlight-el');
+  } else if (nextStep === 3) {
+    if (customers.length === 0) {
+      const plan = findSeatingPlan(1);
+      if (plan) {
+        const cust = {
+          id: nextEntityId++,
+          groupId: nextGroupId++,
+          groupSize: 1,
+          isLeader: true,
+          isVip: false,
+          col: DOOR_COL,
+          row: 1,
+          targetStandCol: DOOR_COL,
+          path: [],
+          state: 'approaching_door',
+          seat: null,
+          tableId: null,
+          waitTimer: 0,
+          patienceMax: 9.0,
+          patienceLeft: 9.0,
+          stayTimer: 0,
+          maxStay: 5.5,
+          desiredRecipe: RECIPES[0],
+          hasOrdered: false,
+          hasFood: false,
+          isRunningAway: false,
+          speechText: null,
+          speechTimer: 0,
+          ...createAppearance(false),
+          facing: 1,
+          bobPhase: 0
+        };
+        customers.push(cust);
+        admitGroupIntoCafe([cust], plan);
+      }
+    }
+  } else if (nextStep === 5) {
+    if (floorTrash.length === 0) {
+      floorTrash.push({ id: nextEntityId++, col: 4, row: 5 });
+    }
+  } else if (nextStep === 6) {
+    
+    const el = document.getElementById('quick-order-btn');
+    el.style.zIndex = '37';
+    el.classList.add('tut-highlight-el');
+  }
+
+  updateTutorialPointerPosition();
+}
+
+function updateTutorialPointerPosition() {
+  const ptr = document.getElementById('tutorial-pointer');
+  if (!isTutorialMode || ptr.style.display === 'none') return;
+
+  const wRect = wrapper.getBoundingClientRect();
+  let targetX = wRect.width / 2;
+  let targetY = wRect.height / 2;
+
+  if (tutorialStep === 1) {
+    const el = document.getElementById('dock-btn-ingredients');
+    const r = el.getBoundingClientRect();
+    targetX = (r.left - wRect.left) + r.width / 2;
+    targetY = (r.top - wRect.top) + r.height / 2;
+  } else if (tutorialStep === 2) {
+    const btn = document.getElementById('tut-buy-coffee-btn');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      targetX = (r.left - wRect.left) + r.width / 2;
+      targetY = (r.top - wRect.top) + r.height / 2;
+    } else {
+      ptr.style.display = 'none';
+      return;
+    }
+  } else if (tutorialStep === 3) {
+    const cust = customers.find(c => c.state === 'waiting_order' || c.state === 'walking_in');
+    if (cust) {
+      const p = gridToScreen(cust.col + 0.5, cust.row + 0.5);
+      targetX = p.x;
+      targetY = p.y - 16 * camZoom;
+    }
+  } else if (tutorialStep === 4) {
+    const mac = machines[0];
+    if (mac) {
+      const p = gridToScreen(mac.col + 0.5, mac.row + 0.5);
+      targetX = p.x;
+      targetY = p.y - 16 * camZoom;
+    }
+  } else if (tutorialStep === 5) {
+    const tr = floorTrash[0];
+    if (tr) {
+      const p = gridToScreen(tr.col + 0.5, tr.row + 0.5);
+      targetX = p.x;
+      targetY = p.y - 2 * camZoom;
+    }
+  } else if (tutorialStep === 6) {
+    const el = document.getElementById('quick-order-btn');
+    const r = el.getBoundingClientRect();
+    targetX = (r.left - wRect.left) + r.width / 2;
+    targetY = (r.top - wRect.top) + r.height / 2;
+  } else if (tutorialStep === 7) {
+    const btn = document.getElementById('tut-brew-box-btn');
+    if (btn) {
+      const r = btn.getBoundingClientRect();
+      targetX = (r.left - wRect.left) + r.width / 2;
+      targetY = (r.top - wRect.top) + r.height / 2;
+    } else {
+      ptr.style.display = 'none';
+      return;
+    }
+  }
+
+  ptr.style.left = `${targetX}px`;
+  ptr.style.top = `${Math.max(42, targetY)}px`;
+}
+
+function startNewTutorial() {
+  resetAllRuntimeState();
+  isOnHomeScreen = false;
+  isTutorialMode = true;
+  document.getElementById('home-screen').style.display = 'none';
+  updateHUD();
+  advanceTutorial(1);
+}
+
+function finishTutorialAndStartDay1() {
+  isTutorialMode = false;
+  tutorialStep = 0;
+  clearTutorialHighlights();
+  document.getElementById('tutorial-backdrop').style.display = 'none';
+  document.getElementById('tutorial-banner').style.display = 'none';
+  document.getElementById('tutorial-pointer').style.display = 'none';
+  document.getElementById('tutdone-modal').style.display = 'none';
+  closeModal();
+
+  // Reset sạch về Ngày 1 chuẩn chỉnh (600 Xu, kho nguyên liệu trống 0)
+  resetAllRuntimeState();
+  localStorage.setItem('mycafe_tut_completed', '1');
+  saveGameState();
+  updateHUD();
+  spawnCustomerWave();
+  showToast('☀️ Ngày 1 chính thức bắt đầu! Chúc bạn kinh doanh phát đạt.');
+}
+
+// --- CÔNG THỨC CÂN BẰNG KINH TẾ, EXP & GACHA NHÂN VIÊN ---
 function getRequiredExp(lv) {
   if (lv >= MAX_LEVEL) return 999999999;
   return 150 + (lv - 1) * 95 + Math.floor(Math.pow(lv - 1, 1.85)) * 14;
 }
 
-function getMaxStarsForDay(day) {
-  if (day <= 3) return 2.0;
-  if (day <= 7) return 2.5;
-  if (day <= 12) return 3.0;
-  if (day <= 18) return 3.5;
-  if (day <= 25) return 4.0;
-  if (day <= 34) return 4.5;
+function getMaxStarsForLevel(lv) {
+  if (lv < 10) return 2.0;
+  if (lv < 25) return 3.0;
+  if (lv < 45) return 4.0;
+  if (lv < 60) return 4.5;
   return 5.0;
 }
 
-function getNextStarDayHint(day) {
-  if (day <= 3) return 'Mở 2.5⭐ vào Ngày 4';
-  if (day <= 7) return 'Mở 3.0⭐ vào Ngày 8';
-  if (day <= 12) return 'Mở 3.5⭐ vào Ngày 13';
-  if (day <= 18) return 'Mở 4.0⭐ vào Ngày 19';
-  if (day <= 25) return 'Mở 4.5⭐ vào Ngày 26';
-  if (day <= 34) return 'Mở 5.0⭐ vào Ngày 35';
+function getNextStarLevelHint(lv) {
+  if (lv < 10) return 'Mở 3.0⭐ ở Cấp 10';
+  if (lv < 25) return 'Mở 4.0⭐ ở Cấp 25';
+  if (lv < 45) return 'Mở 4.5⭐ ở Cấp 45';
+  if (lv < 60) return 'Mở 5.0⭐ ở Cấp 60';
   return 'Đã mở khóa tối đa 5.0⭐!';
 }
 
@@ -810,10 +1273,10 @@ function createWorkerRuntime(staffId, name, role, stars, isOwner = false, idxOff
   return {
     staffId,
     name,
-    role, // 'barista' | 'waiter' | 'owner'
+    role,
     stars,
     isOwner,
-    col: role === 'barista' ? 6 : 4,
+    col: role === 'barista' ? 6 : 3,
     row: role === 'barista' ? 4 : 4,
     idleOffsetCol: (idxOffset % 2 === 0 ? -0.35 : 0.35),
     idleOffsetRow: -0.35,
@@ -823,29 +1286,34 @@ function createWorkerRuntime(staffId, name, role, stars, isOwner = false, idxOff
     carryingOrder: null,
     targetMachine: null,
     targetIsland: null,
+    serviceSpot: null,
     actionTimer: 0,
     maxActionTimer: 2.0,
+    stunTimer: 0,
+    energyTimer: 25 + Math.random() * 15,
+    isSleepy: false,
+    boostTimer: 0,
     facing: role === 'barista' ? -1 : 1,
     bobPhase: 0
   };
 }
 
 function syncWorkerEntitiesFromStaff() {
-  // Luôn giữ 1 Chủ quán (kiêm nhiệm thông minh nếu thiếu nhân sự)
   if (!workerEntities.some(w => w.isOwner)) {
     workerEntities.push(createWorkerRuntime('owner', 'Chủ Quán', 'owner', 1.0, true, 0));
   }
-  // Xóa những nhân viên đã bị sa thải/nghỉ việc (giải phóng máy/đơn nếu đang cầm)
   for (let i = workerEntities.length - 1; i >= 0; i--) {
     const w = workerEntities[i];
     if (!w.isOwner && !hiredStaff.some(s => s.id === w.staffId)) {
       if (w.targetMachine) w.targetMachine.busyBy = null;
-      if (w.targetOrder && w.targetOrder.state === 'brewing') w.targetOrder.state = 'need_brew';
+      if (w.targetOrder && w.targetOrder.state === 'brewing') {
+        w.targetOrder.state = 'need_brew';
+        w.targetOrder.tapCount = 0;
+      }
       if (w.targetOrder && w.targetOrder.state === 'ordering') w.targetOrder.state = 'need_order';
       workerEntities.splice(i, 1);
     }
   }
-  // Spawn từng nhân viên mới thuê lên sàn quán!
   hiredStaff.forEach((st, idx) => {
     if (!workerEntities.some(w => w.staffId === st.id)) {
       const w = createWorkerRuntime(st.id, st.name, st.role, st.stars, false, idx + 1);
@@ -856,25 +1324,63 @@ function syncWorkerEntitiesFromStaff() {
   });
 }
 
-// --- KHỞI TẠO MẶT BẰNG MẶC ĐỊNH ---
+// --- KHỞI TẠO MẶT BẰNG MẶC ĐỊNH 6x6 SÁT MÉP TƯỜNG ---
+function resetAllRuntimeState() {
+  money = 600;
+  gems = 20;
+  level = 1;
+  exp = 0;
+  dayNumber = 1;
+  dayTimer = 0;
+  isDayEnded = false;
+  dailyStats = { revenue: 0, tips: 0, served: 0, vipServed: 0 };
+  maxCol = 8;
+  maxRow = 9;
+  colExpandCount = 0;
+  rowExpandCount = 0;
+  isExpandMode = false;
+  selectedObjectForUpgrade = null;
+  placingItem = null;
+
+  Object.keys(inventory).forEach(k => { inventory[k] = 0; });
+  unlockedRecipes.clear();
+  unlockedRecipes.add('r1');
+  unlockedRecipes.add('r2');
+  RECIPES.forEach(r => { customPrices[r.id] = getRecipeRecommendedPrice(r); });
+  Object.keys(machineBrewCounts).forEach(k => { machineBrewCounts[k] = 0; });
+
+  tables.length = 0;
+  seats.length = 0;
+  islandCounters.length = 0;
+  machines.length = 0;
+  storedFurniture.length = 0;
+  floorTrash.length = 0;
+  hiredStaff.length = 0;
+  workerEntities.length = 0;
+  activeOrders.length = 0;
+  customers.length = 0;
+  outsideQueue.length = 0;
+  quickOrders.length = 0;
+  nextEntityId = 1;
+  vipSpawnedToday = 0;
+  camX = 0; camY = 0; camZoom = 1.0;
+
+  initDefaultCafe();
+}
+
 function initDefaultCafe() {
   if (tables.length > 0 || machines.length > 0) return;
-  // 1. Bàn Đảo Trung Chuyển 1x1 ô tại (6, 5), mặt trước quay xuống (6, 6)
-  islandCounters.push({ id: nextEntityId++, col: 6, row: 5, frontDir: 'down', heldOrder: null });
-
-  // 2. Máy Pha Espresso đặt trên bàn đế riêng tại (6, 3) -> chừa trống ô (6, 4) giữa máy và bàn đảo!
-  machines.push({ id: nextEntityId++, type: 'espresso', col: 6, row: 3, tier: 1, busyBy: null });
-
-  // 3. Bộ Bàn Đôi đầu tiên (Lv.1) ở (4, 5)
-  placeFurnitureData(4, 5, 'vertical', 2, 1, 0, null);
+  islandCounters.push({ id: nextEntityId++, col: 6, row: 5, frontDir: 'down', heldOrder: null, buyPrice: 140 });
+  machines.push({ id: nextEntityId++, type: 'espresso', col: 6, row: 3, tier: 1, busyBy: null, buyPrice: 150 });
+  placeFurnitureData(2, 5, 'vertical', 2, 1, 0, null, 100);
   syncWorkerEntitiesFromStaff();
   refreshCandidates();
   refreshQuickOrders();
 }
 
-// --- LƯU & TẢI DỮ LIỆU ---
-const SAVE_KEY = 'mycafe_iso_full_v4';
-const SAVE_SALT = 'MYCAFE_ISLAND_150_V4';
+// --- LƯU & TẢI DỮ LIỆU + TRANG CHỦ ---
+const SAVE_KEY = 'mycafe_iso_full_v11';
+const SAVE_SALT = 'MYCAFE_ISLAND_150_V11';
 
 function computeChecksum(str) {
   let h = 2166136261;
@@ -887,17 +1393,19 @@ function computeChecksum(str) {
 }
 
 function saveGameState() {
+  if (isTutorialMode) return;
   try {
     const state = {
       money, gems, level, exp, dayNumber, dayTimer, maxCol, maxRow, colExpandCount, rowExpandCount, nextEntityId,
       inventory, customPrices, machineBrewCounts,
       unlockedRecipes: Array.from(unlockedRecipes),
-      tables, seats,
+      tables: tables.map(t => ({ ...t })),
+      seats: seats.map(s => ({ ...s, occupiedBy: null })),
       islandCounters: islandCounters.map(ic => ({ ...ic, heldOrder: null })),
       machines: machines.map(m => ({ ...m, busyBy: null })),
       storedFurniture,
       hiredStaff: hiredStaff.map(s => ({ ...s })),
-      candidatePool, quickOrders
+      candidatePool
     };
     const json = JSON.stringify(state);
     localStorage.setItem(SAVE_KEY, JSON.stringify({ json, sig: computeChecksum(json) }));
@@ -918,7 +1426,7 @@ function loadGameState() {
     dayNumber = s.dayNumber ?? 1;
     dayTimer = s.dayTimer ?? 0;
     maxCol = s.maxCol ?? 8;
-    maxRow = s.maxRow ?? 8;
+    maxRow = s.maxRow ?? 9;
     colExpandCount = s.colExpandCount ?? 0;
     rowExpandCount = s.rowExpandCount ?? 0;
     nextEntityId = s.nextEntityId ?? 10;
@@ -929,7 +1437,10 @@ function loadGameState() {
       unlockedRecipes.clear();
       s.unlockedRecipes.forEach(id => unlockedRecipes.add(id));
     }
-    if (Array.isArray(s.tables)) { tables.length = 0; s.tables.forEach(t => tables.push({ ...t, rareLeafDrop: t.rareLeafDrop || null })); }
+    if (Array.isArray(s.tables)) {
+      tables.length = 0;
+      s.tables.forEach(t => tables.push({ ...t, rareLeafDrop: t.rareLeafDrop || null }));
+    }
     if (Array.isArray(s.seats)) { seats.length = 0; s.seats.forEach(seat => seats.push({ ...seat, occupiedBy: null })); }
     if (Array.isArray(s.islandCounters)) { islandCounters.length = 0; s.islandCounters.forEach(ic => islandCounters.push({ ...ic, heldOrder: null })); }
     if (Array.isArray(s.machines)) { machines.length = 0; s.machines.forEach(m => machines.push({ ...m, busyBy: null })); }
@@ -938,21 +1449,93 @@ function loadGameState() {
     syncWorkerEntitiesFromStaff();
     if (Array.isArray(s.candidatePool) && s.candidatePool.length > 0) candidatePool = s.candidatePool;
     else refreshCandidates();
-    if (Array.isArray(s.quickOrders) && s.quickOrders.length > 0) quickOrders = s.quickOrders;
-    else refreshQuickOrders();
+    refreshQuickOrders();
     return true;
   } catch (e) { return false; }
 }
 
+function updateHomeScreenInfo() {
+  const hasSave = loadGameState();
+  const infoEl = document.getElementById('home-save-info');
+  const contBtn = document.getElementById('btn-continue-game');
+  if (hasSave) {
+    infoEl.style.display = 'block';
+    infoEl.innerText = `💾 Tiến trình đã lưu: Cấp ${level} • Ngày ${dayNumber} • ${money.toLocaleString()} Xu`;
+    contBtn.innerText = '▶️ Chơi Tiếp';
+  } else {
+    infoEl.style.display = 'none';
+    contBtn.innerText = '▶️ Bắt Đầu Mở Quán';
+  }
+}
+
+function continueSavedGame() {
+  const hasSave = loadGameState();
+  const tutDone = localStorage.getItem('mycafe_tut_completed') === '1';
+  if (!hasSave && !tutDone) {
+    startNewTutorial();
+    return;
+  }
+  if (!hasSave) {
+    resetAllRuntimeState();
+    saveGameState();
+  }
+  isTutorialMode = false;
+  isOnHomeScreen = false;
+  document.getElementById('home-screen').style.display = 'none';
+  updateHUD();
+  if (customers.length === 0) spawnCustomerWave();
+}
+
+function returnToHomeScreen() {
+  if (placingItem || isExpandMode) return;
+  closeModal();
+  closeUpgradePopover();
+  if (isTutorialMode) {
+    isTutorialMode = false;
+    clearTutorialHighlights();
+    document.getElementById('tutorial-backdrop').style.display = 'none';
+    document.getElementById('tutorial-banner').style.display = 'none';
+    document.getElementById('tutorial-pointer').style.display = 'none';
+  } else {
+    saveGameState();
+  }
+  isOnHomeScreen = true;
+  updateHomeScreenInfo();
+  document.getElementById('home-screen').style.display = 'flex';
+}
+
+function confirmRestartGame() {
+  document.getElementById('cf-title').innerText = '🔄 Chơi Lại Từ Đầu?';
+  document.getElementById('cf-desc').innerText = 'Toàn bộ tiến trình quán hiện tại sẽ được đặt lại về Cấp 1 (600 Xu, kho nguyên liệu trống 0). Bạn chắc chắn muốn tạo quán mới chứ?';
+  document.getElementById('cf-yes-btn').onclick = () => {
+    document.getElementById('confirm-modal').style.display = 'none';
+    localStorage.removeItem(SAVE_KEY);
+    resetAllRuntimeState();
+    saveGameState();
+    isOnHomeScreen = false;
+    isTutorialMode = false;
+    document.getElementById('home-screen').style.display = 'none';
+    updateHUD();
+    spawnCustomerWave();
+    showToast('🌱 Đã mở quán mới! Hãy vào mục Nguyên Liệu để nhập hàng nhé.');
+  };
+  document.getElementById('confirm-modal').style.display = 'flex';
+}
+
 // --- HỆ THỐNG TUYỂN DỤNG NHÂN VIÊN ---
 const STAFF_NAMES = ['Minh Anh', 'Hoàng Nam', 'Thảo Vy', 'Quốc Bảo', 'Lan Chi', 'Tuấn Kiệt', 'Ngọc Hân', 'Gia Huy', 'Khánh Linh', 'Đức Duy'];
+const STAFF_ROLES = ['receptionist', 'barista', 'runner'];
 
 function generateCandidate() {
-  const maxS = getMaxStarsForDay(dayNumber);
-  const minS = Math.max(1.0, maxS - 1.0);
-  const steps = Math.round((maxS - minS) / 0.5);
-  const stars = minS + Math.floor(Math.random() * (steps + 1)) * 0.5;
-  const role = Math.random() < 0.55 ? 'waiter' : 'barista';
+  const maxS = getMaxStarsForLevel(level);
+  const roll = Math.random();
+  let targetRatio = 0.50;
+  if (roll < 0.05) targetRatio = 1.00;
+  else if (roll < 0.25) targetRatio = 0.75;
+
+  const rawStars = maxS * targetRatio;
+  const stars = Math.max(1.0, Math.round(rawStars * 2) / 2);
+  const role = STAFF_ROLES[Math.floor(Math.random() * STAFF_ROLES.length)];
   const name = STAFF_NAMES[Math.floor(Math.random() * STAFF_NAMES.length)];
   const wage = Math.round(35 + stars * 42);
 
@@ -972,10 +1555,15 @@ function refreshCandidates() {
   candidatePool = [generateCandidate(), generateCandidate(), generateCandidate()];
 }
 
+function getRoleLabel(role) {
+  if (role === 'receptionist') return '💁 Tiếp Tân';
+  if (role === 'barista') return '☕ Pha Chế';
+  if (role === 'runner') return '🏃 Chạy Bàn';
+  return '👑 Chủ Quán';
+}
+
 function getWaiterOrderTime(stars) { return Math.max(0.35, 1.35 - stars * 0.20); }
-function getWaiterSpeed(stars) { return 1.2 + stars * 0.24; }
-function getBaristaSpeed(stars) { return 1.15 + stars * 0.22; }
-// Hệ số tốc độ pha chế riêng cho từng nhân viên Barista (1⭐ giảm 8% -> 5⭐ giảm 40%)
+function getWorkerMoveSpeed(stars) { return 1.15 + stars * 0.23; }
 function getBaristaBrewMult(stars) { return Math.max(0.58, 1.0 - stars * 0.084); }
 
 // --- ĐƠN HÀNG GIAO NHANH ---
@@ -984,21 +1572,42 @@ function isRecipeAvailableInCafe(r) {
   return r.machines.every(mType => machines.some(m => m.type === mType));
 }
 
-function refreshQuickOrders() {
+function createSingleQuickOrder() {
   const avail = RECIPES.filter(r => isRecipeAvailableInCafe(r));
-  if (avail.length === 0) return;
+  if (avail.length === 0) return null;
+
+  const isHard = Math.random() < 0.45;
+  const count = isHard ? (3 + Math.floor(Math.random() * 2)) : 2;
+  const items = [];
+  let totalBaseVal = 0;
+
+  for (let i = 0; i < count; i++) {
+    const r = avail[Math.floor(Math.random() * avail.length)];
+    items.push({
+      recipeId: r.id,
+      state: 'pending',
+      machineId: null,
+      timer: 0,
+      maxTimer: 3.0,
+      tapCount: 0
+    });
+    totalBaseVal += getRecipeRecommendedPrice(r);
+  }
+
+  return {
+    id: nextEntityId++,
+    difficulty: isHard ? 'Khó 🔥' : 'Dễ ⭐',
+    items,
+    coinReward: Math.round(totalBaseVal * (isHard ? 1.15 : 0.95)),
+    expReward: Math.round((32 + level * 7) * count * (isHard ? 1.25 : 1.0))
+  };
+}
+
+function refreshQuickOrders() {
   quickOrders = [];
   for (let i = 0; i < 3; i++) {
-    const r = avail[Math.floor(Math.random() * avail.length)];
-    const qty = 2 + Math.floor(Math.random() * 2);
-    const baseVal = getRecipeRecommendedPrice(r) * qty;
-    quickOrders.push({
-      id: nextEntityId++,
-      recipeId: r.id,
-      qty,
-      coinReward: Math.round(baseVal * 0.9),
-      expReward: Math.round((25 + level * 6) * qty)
-    });
+    const ord = createSingleQuickOrder();
+    if (ord) quickOrders.push(ord);
   }
 }
 
@@ -1015,13 +1624,14 @@ function addExp(amount) {
   let totalGems = 0;
   const oldMaxD = getMaxDoubleTablesAllowed();
   const oldMaxQ = getMaxQuadTablesAllowed();
+  const oldMaxStar = getMaxStarsForLevel(level);
 
   while (level < MAX_LEVEL && exp >= getRequiredExp(level)) {
     exp -= getRequiredExp(level);
     level++;
     leveledUp = true;
-    const cRew = level * 110;
-    const gRew = 5;
+    const cRew = 60 + level * 25;
+    const gRew = level % 5 === 0 ? 3 : 1;
     money += cRew;
     gems += gRew;
     totalCoins += cRew;
@@ -1031,15 +1641,16 @@ function addExp(amount) {
   updateHUD();
   saveGameState();
 
-  if (leveledUp) {
+  if (leveledUp && !isTutorialMode) {
     document.getElementById('lu-title').innerText = `🎉 LÊN CẤP ${level}!`;
-    document.getElementById('lu-coins').innerText = `💰 +${totalCoins} Xu`;
-    document.getElementById('lu-gems').innerText = `💎 +5 Kim Cương`;
+    document.getElementById('lu-coins').innerText = `💰 +${totalCoins.toLocaleString()} Xu`;
+    document.getElementById('lu-gems').innerText = `💎 +${totalGems} Kim Cương`;
     const unlocks = [];
     Object.values(MACHINE_DEFS).forEach(m => { if (m.unlockLv === level) unlocks.push(m.name); });
     Object.values(FURNITURE_TIERS).forEach(t => { if (t.unlockLv === level) unlocks.push(`Bàn ${t.name}`); });
     if (getMaxDoubleTablesAllowed() > oldMaxD) unlocks.push('+1 Giới hạn Bàn Đôi');
     if (getMaxQuadTablesAllowed() > oldMaxQ) unlocks.push('+1 Giới hạn Bàn Bốn');
+    if (getMaxStarsForLevel(level) > oldMaxStar) unlocks.push(`Mở tuyển nhân viên ${getMaxStarsForLevel(level).toFixed(1)}⭐`);
 
     const msg = unlocks.length > 0
       ? `🔓 Mở khóa mới: ${unlocks.join(', ')}!`
@@ -1054,7 +1665,7 @@ function showToast(text) {
   el.innerText = text;
   el.style.display = 'block';
   clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => { el.style.display = 'none'; }, 2400);
+  toastTimeout = setTimeout(() => { el.style.display = 'none'; }, 2500);
 }
 
 // --- TỌA ĐỘ ISOMETRIC ---
@@ -1088,6 +1699,7 @@ function resize() {
   if (placingItem) updateFloatingButtonsPos();
   if (isExpandMode) updateExpandArrowsPos();
   if (selectedObjectForUpgrade) updateUpgradePopoverPos();
+  if (isTutorialMode) updateTutorialPointerPosition();
 }
 window.addEventListener('resize', resize);
 resize();
@@ -1103,8 +1715,13 @@ function updateHUD() {
   document.getElementById('exp-fill').style.width = `${pct}%`;
   document.getElementById('exp-text').innerText = level >= MAX_LEVEL ? 'MAX LV.150' : `${exp.toLocaleString()} / ${reqExp.toLocaleString()}`;
 
-  const free = seats.filter(s => s.occupiedBy === null).length;
-  document.getElementById('seat-counter').innerText = `🪑 ${free}/${seats.length}`;
+  const freeSeats = seats.filter(s => s.occupiedBy === null).length;
+  document.getElementById('seat-counter').innerText = `🪑 ${freeSeats}/${seats.length}`;
+
+  if (isTutorialMode) {
+    document.getElementById('clock-badge').innerText = `🎓 Tân Thủ • Bước ${tutorialStep}/7`;
+    return;
+  }
 
   const totalMinutes = Math.floor((dayTimer / DAY_DURATION_SEC) * 15 * 60);
   const hour = 7 + Math.floor(totalMinutes / 60);
@@ -1114,11 +1731,37 @@ function updateHUD() {
   document.getElementById('clock-badge').innerText = `☀️ Ngày ${dayNumber} • ${hh}:${mm}`;
 }
 
-// --- TỔNG KẾT CUỐI NGÀY ---
+// --- TỔNG KẾT CUỐI NGÀY: XÓA SẠCH NPC, RESET QUÁN ĐỂ NGÀY MỚI SPAWN LẠI TỪ ĐẦU ---
 function triggerEndOfDay() {
   isDayEnded = true;
   closeModal();
   closeUpgradePopover();
+
+  customers.length = 0;
+  outsideQueue.length = 0;
+  activeOrders.length = 0;
+  floorTrash.length = 0;
+
+  seats.forEach(s => { s.occupiedBy = null; });
+  islandCounters.forEach(ic => { ic.heldOrder = null; });
+  machines.forEach(m => { if (m.busyBy !== 'quick_order') m.busyBy = null; });
+
+  workerEntities.forEach((w, idx) => {
+    w.col = w.role === 'barista' ? 6 : 3;
+    w.row = 4;
+    w.path = [];
+    w.state = 'idle';
+    w.targetOrder = null;
+    w.carryingOrder = null;
+    w.targetMachine = null;
+    w.targetIsland = null;
+    w.serviceSpot = null;
+    w.stunTimer = 0;
+    w.isSleepy = false;
+    w.boostTimer = 0;
+    w.energyTimer = 30 + idx * 5;
+  });
+
   const totalWages = hiredStaff.reduce((sum, st) => sum + st.wage, 0);
   let staffStatusMsg = '';
 
@@ -1127,7 +1770,7 @@ function triggerEndOfDay() {
   } else if (money >= totalWages) {
     money -= totalWages;
     hiredStaff.forEach(st => { st.stamina = st.maxStamina; });
-    staffStatusMsg = `Đã trả đủ ${totalWages} Xu lương (Hồi 100% thể lực)`;
+    staffStatusMsg = `Đã trả đủ ${totalWages} Xu lương (${hiredStaff.length} nhân viên sẵn sàng)`;
   } else {
     hiredStaff.length = 0;
     syncWorkerEntitiesFromStaff();
@@ -1137,10 +1780,10 @@ function triggerEndOfDay() {
   document.getElementById('de-title').innerText = `🌙 Tổng Kết Ngày ${dayNumber}`;
   document.getElementById('de-content').innerHTML = `
     <div class="summary-row"><span>Khách đã phục vụ:</span><b>${dailyStats.served} lượt (${dailyStats.vipServed} VIP)</b></div>
-    <div class="summary-row"><span>Doanh thu bán hàng:</span><b style="color:#2e7d32;">+${dailyStats.revenue} Xu</b></div>
-    <div class="summary-row"><span>Tiền Tip thu được:</span><b style="color:#ef6c00;">+${dailyStats.tips} Xu</b></div>
-    <div class="summary-row"><span>Lương nhân viên:</span><b style="color:#c62828;">-${totalWages} Xu</b></div>
-    <div class="summary-row" style="border:none; font-size:13px;"><span>Trạng thái nhân sự:</span><b>${staffStatusMsg}</b></div>
+    <div class="summary-row"><span>Doanh thu bán hàng:</span><b style="color:#2e7d32;">+${dailyStats.revenue.toLocaleString()} Xu</b></div>
+    <div class="summary-row"><span>Tiền Tip thu được:</span><b style="color:#ef6c00;">+${dailyStats.tips.toLocaleString()} Xu</b></div>
+    <div class="summary-row"><span>Lương nhân viên:</span><b style="color:#c62828;">-${totalWages.toLocaleString()} Xu</b></div>
+    <div class="summary-row" style="border:none; font-size:12.5px;"><span>Trạng thái nhân sự:</span><b>${staffStatusMsg}</b></div>
   `;
 
   document.getElementById('dayend-modal').style.display = 'flex';
@@ -1154,12 +1797,15 @@ function startNextDay() {
   dayNumber++;
   dayTimer = 0;
   vipSpawnedToday = 0;
+  autoSpawnTimer = 0;
+  nextSpawnDelay = 1.0;
   dailyStats = { revenue: 0, tips: 0, served: 0, vipServed: 0 };
   refreshCandidates();
   refreshQuickOrders();
   updateHUD();
   saveGameState();
-  showToast(`☀️ Ngày ${dayNumber} bắt đầu! Danh sách tuyển dụng đã làm mới.`);
+  spawnCustomerWave();
+  showToast(`☀️ Ngày ${dayNumber} bắt đầu! Quán mở cửa đón khách mới.`);
 }
 
 // --- HỆ THỐNG MODAL 4 DOCK + ĐƠN HÀNG ---
@@ -1168,16 +1814,29 @@ let currentModalTab = 0;
 let brewSelection = [];
 
 function openModal(type, tabIdx = 0) {
-  if (placingItem || isExpandMode || isDayEnded) return;
+  if (placingItem || isExpandMode || isDayEnded || isOnHomeScreen) return;
+  if (isTutorialMode) {
+    if (tutorialStep === 1 && type !== 'ingredients') return;
+    if (tutorialStep === 6 && type !== 'orders') return;
+    if (![1, 2, 6, 7].includes(tutorialStep)) return;
+  }
+
   closeUpgradePopover();
   currentModalType = type;
   currentModalTab = tabIdx;
   brewSelection = [];
   document.getElementById('main-modal').style.display = 'flex';
   renderModalContent();
+
+  if (isTutorialMode && tutorialStep === 1 && type === 'ingredients') {
+    advanceTutorial(2);
+  } else if (isTutorialMode && tutorialStep === 6 && type === 'orders') {
+    advanceTutorial(7);
+  }
 }
 
 function closeModal() {
+  if (isTutorialMode && (tutorialStep === 2 || tutorialStep === 7)) return;
   document.getElementById('main-modal').style.display = 'none';
   currentModalType = null;
 }
@@ -1195,27 +1854,29 @@ function renderModalContent() {
   bodyEl.innerHTML = '';
 
   if (currentModalType === 'staff') {
-    titleEl.innerText = '👨‍🍳 Quản Lý Nhân Sự';
+    titleEl.innerText = '👨‍🍳 Quản Lý Nhân Sự (3 Chức Danh)';
     tabsEl.innerHTML = `
       <button class="tab-btn ${currentModalTab === 0 ? 'active' : ''}" onclick="switchModalTab(0)">Đang Làm (${hiredStaff.length})</button>
-      <button class="tab-btn ${currentModalTab === 1 ? 'active' : ''}" onclick="switchModalTab(1)">Tuyển Dụng Hôm Nay</button>
+      <button class="tab-btn ${currentModalTab === 1 ? 'active' : ''}" onclick="switchModalTab(1)">Tuyển Dụng</button>
     `;
 
     if (currentModalTab === 0) {
       let html = `
         <div class="card-item" style="background:#e8f5e9; border-color:#81c784;">
           <div class="item-info">
-            <h4>👑 Chủ Quán • 1.0⭐ (Miễn Phí Lương)</h4>
-            <p>Tự động hỗ trợ cả Bếp & Bàn khi nhân viên thuê đang bận.</p>
+            <h4>👑 Chủ Quán • Làm Tất Cả (Miễn Phí)</h4>
+            <p>Tự động hỗ trợ ghi đơn, pha chế & bưng đồ.</p>
           </div>
           <span style="font-weight:bold; color:#2e7d32; font-size:11px;">Luôn Trực</span>
         </div>
       `;
       hiredStaff.forEach(st => {
-        const roleLabel = st.role === 'waiter' ? '🏃 Phục Vụ Sảnh' : '☕ Pha Chế Bếp';
-        const statText = st.role === 'waiter'
-          ? `Order: ${getWaiterOrderTime(st.stars).toFixed(2)}s • Chạy: ${getWaiterSpeed(st.stars).toFixed(1)} ô/s`
-          : `Tốc độ pha riêng: -${Math.round((1 - getBaristaBrewMult(st.stars)) * 100)}% • Chạy: ${getBaristaSpeed(st.stars).toFixed(1)} ô/s`;
+        const roleLabel = getRoleLabel(st.role);
+        let statText = '';
+        if (st.role === 'receptionist') statText = `Chỉ ghi order (${getWaiterOrderTime(st.stars).toFixed(2)}s)`;
+        else if (st.role === 'barista') statText = `Chỉ pha chế (-${Math.round((1 - getBaristaBrewMult(st.stars)) * 100)}% TG pha riêng)`;
+        else statText = `Chỉ bưng đồ từ bàn đảo (${getWorkerMoveSpeed(st.stars).toFixed(1)} ô/s)`;
+
         html += `
           <div class="card-item">
             <div class="item-info">
@@ -1228,13 +1889,15 @@ function renderModalContent() {
       });
       bodyEl.innerHTML = html;
     } else {
-      const maxS = getMaxStarsForDay(dayNumber);
-      let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:8px; font-weight:bold;">🌟 Trần tuyển dụng Ngày ${dayNumber}: Tối đa ${maxS.toFixed(1)}⭐ (${getNextStarDayHint(dayNumber)})</p>`;
+      const maxS = getMaxStarsForLevel(level);
+      let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:8px; font-weight:bold;">🌟 Trần sao Cấp ${level}: Tối đa ${maxS.toFixed(1)}⭐ (${getNextStarLevelHint(level)})<br><span style="font-weight:normal; color:#795548;">Tỷ lệ xuất hiện: 75% sao cơ bản • 20% sao khá • 5% max sao</span></p>`;
       candidatePool.forEach((cand, idx) => {
-        const roleLabel = cand.role === 'waiter' ? '🏃 Phục Vụ Sảnh' : '☕ Pha Chế Bếp';
-        const statText = cand.role === 'waiter'
-          ? `Order: ${getWaiterOrderTime(cand.stars).toFixed(2)}s • Tốc độ: ${getWaiterSpeed(cand.stars).toFixed(1)} ô/s`
-          : `Pha nhanh riêng: -${Math.round((1 - getBaristaBrewMult(cand.stars)) * 100)}% thời gian`;
+        const roleLabel = getRoleLabel(cand.role);
+        let statText = '';
+        if (cand.role === 'receptionist') statText = `Tiếp tân chuyên ghi order (${getWaiterOrderTime(cand.stars).toFixed(2)}s)`;
+        else if (cand.role === 'barista') statText = `Pha chế chuyên nghiệp (-${Math.round((1 - getBaristaBrewMult(cand.stars)) * 100)}% TG pha)`;
+        else statText = `Chạy bàn bưng đồ từ bàn đảo (${getWorkerMoveSpeed(cand.stars).toFixed(1)} ô/s)`;
+
         html += `
           <div class="card-item ${cand.isMaxForStage ? 'rare-card' : ''}">
             <div class="item-info">
@@ -1273,7 +1936,7 @@ function renderModalContent() {
             </div>
           `;
         } else {
-          const gemCost = r.tier * 4;
+          const gemCost = 50;
           html += `
             <div class="card-item" style="opacity:0.88;">
               <div class="item-info">
@@ -1337,13 +2000,14 @@ function renderModalContent() {
     titleEl.innerText = '📦 Kho Nguyên Liệu & Lá Hiếm';
     let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:6px; font-weight:bold;">🛒 Nguyên Liệu Nhập Hàng (Theo Lô 10 Phần)</p>`;
     Object.values(INGREDIENTS).filter(i => !i.isRare).forEach(ing => {
+      const btnId = ing.id === 'coffee' ? 'id="tut-buy-coffee-btn"' : '';
       html += `
         <div class="card-item">
           <div class="item-info">
             <h4>${ing.icon} ${ing.name} • Tồn: <b>${inventory[ing.id]}</b></h4>
             <p>Giá nhập lô 10 phần: ${ing.packPrice} Xu (${ing.unitCost} Xu/phần)</p>
           </div>
-          <button class="ui-btn btn-green" ${money < ing.packPrice ? 'disabled' : ''} onclick="buyIngredientPack('${ing.id}')">+10 (${ing.packPrice} Xu)</button>
+          <button ${btnId} class="ui-btn btn-green" ${money < ing.packPrice ? 'disabled' : ''} onclick="buyIngredientPack('${ing.id}')">+10 (${ing.packPrice} Xu)</button>
         </div>
       `;
     });
@@ -1361,6 +2025,7 @@ function renderModalContent() {
       `;
     });
     bodyEl.innerHTML = html;
+    if (isTutorialMode && tutorialStep === 2) setTimeout(updateTutorialPointerPosition, 30);
   } else if (currentModalType === 'store') {
     titleEl.innerText = '🛒 Cửa Hàng & Kho Nội Thất';
     tabsEl.innerHTML = `
@@ -1389,37 +2054,37 @@ function renderModalContent() {
         <div class="card-item">
           <div class="item-info">
             <h4>🍽️ Bàn Đảo Trung Chuyển (1x1 Ô)</h4>
-            <p>Đang có: <b>${curIsl}/10 ô</b> • Mỗi ô chứa 1 món chờ phục vụ lấy giao khách</p>
+            <p>Đang có: <b>${curIsl}/10 ô</b> • Mỗi ô chứa 1 món chờ chạy bàn lấy giao khách</p>
           </div>
-          <button class="ui-btn btn-green" ${curIsl >= 10 || money < islandPrice ? 'disabled' : ''} onclick="startBuyIslandCounter(${islandPrice})">${curIsl >= 10 ? 'Đạt Trần' : islandPrice + ' Xu'}</button>
+          <button class="ui-btn btn-green" ${curIsl >= 10 || money < islandPrice ? 'disabled' : ''} onclick="startBuyIslandCounter(${islandPrice})">${curIsl >= 10 ? 'Đạt Trần' : islandPrice.toLocaleString() + ' Xu'}</button>
         </div>
         <div class="card-item">
           <div class="item-info">
             <h4>🪑 Bộ Bàn Đôi (2 Ghế)</h4>
             <p>Đang sở hữu: <b>${curD}/${maxD}</b> (Tối đa 12 bộ tới Lv.100)${nextDLv ? `<br>Mở thêm bộ mới ở <b>Cấp ${nextDLv}</b>` : ''}</p>
           </div>
-          <button class="ui-btn btn-green" ${curD >= maxD || money < t2Price ? 'disabled' : ''} onclick="startBuyTable(2, ${t2Price})">${curD >= maxD ? 'Đạt Trần' : t2Price + ' Xu'}</button>
+          <button class="ui-btn btn-green" ${curD >= maxD || money < t2Price ? 'disabled' : ''} onclick="startBuyTable(2, ${t2Price})">${curD >= maxD ? 'Đạt Trần' : t2Price.toLocaleString() + ' Xu'}</button>
         </div>
         <div class="card-item">
           <div class="item-info">
             <h4>🛋️ Bộ Bàn Lớn (4 Ghế)</h4>
             <p>Đang sở hữu: <b>${curQ}/${maxQ}</b> (Tối đa 7 bộ tới Lv.98)${nextQLv ? `<br>Mở thêm bộ mới ở <b>Cấp ${nextQLv}</b>` : ''}</p>
           </div>
-          <button class="ui-btn btn-green" ${curQ >= maxQ || money < t4Price ? 'disabled' : ''} onclick="startBuyTable(4, ${t4Price})">${curQ >= maxQ ? (nextQLv ? `Cấp ${nextQLv}` : 'Đạt Trần') : t4Price + ' Xu'}</button>
+          <button class="ui-btn btn-green" ${curQ >= maxQ || money < t4Price ? 'disabled' : ''} onclick="startBuyTable(4, ${t4Price})">${curQ >= maxQ ? (nextQLv ? `Cấp ${nextQLv}` : 'Đạt Trần') : t4Price.toLocaleString() + ' Xu'}</button>
         </div>
         <div class="card-item">
           <div class="item-info">
-            <h4>🏗️ Mở Rộng Mặt Bằng (${maxCol - 2}x${maxRow - 2} Ô)</h4>
-            <p>${nextExp ? `Đợt ${totalExpansions + 1}/12: Cần Cấp ${nextExp.lv} (${nextExp.cost} Xu)` : 'Đã mở tối đa 18x18 ô!'}</p>
+            <h4>🏗️ Mở Rộng Mặt Bằng (${maxCol - 2}x${maxRow - 3} Ô)</h4>
+            <p>${nextExp ? `Đợt ${totalExpansions + 1}/12: Cần Cấp ${nextExp.lv} (${nextExp.cost.toLocaleString()} Xu)` : 'Đã mở tối đa 18x18 ô!'}</p>
           </div>
           <button class="ui-btn btn-blue" ${!nextExp || level < nextExp.lv ? 'disabled' : ''} onclick="enterExpandMode()">${!nextExp ? 'Tối Đa' : (level < nextExp.lv ? `Cấp ${nextExp.lv}` : 'Chọn Hướng')}</button>
         </div>
       `;
     } else if (currentModalTab === 1) {
-      let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:6px;">Mỗi máy có bàn đế riêng (giữ 0.5s để di dời hoặc cất kho). Chừa 1 ô lối đi với Bàn Đảo!</p>`;
+      let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:6px;">Mua trùng máy cùng loại tăng giá x1.45. Giữ 0.5s để di dời, bán 50% hoặc cất kho!</p>`;
       Object.values(MACHINE_DEFS).forEach(def => {
         const ownedCount = machines.filter(m => m.type === def.id).length + storedFurniture.filter(s => s.kind === 'machine' && s.data.type === def.id).length;
-        const price = Math.round(def.basePrice * Math.pow(1.3, ownedCount));
+        const price = Math.round(def.basePrice * Math.pow(1.45, ownedCount));
         const brewed = machineBrewCounts[def.id] || 0;
         const locked = level < def.unlockLv;
         html += `
@@ -1428,13 +2093,12 @@ function renderModalContent() {
               <h4>${def.name} (Sở hữu: ${ownedCount})</h4>
               <p>${def.desc}<br>Đã pha: <b>${brewed} cốc</b> (Lv.2: 250 | Lv.3: 800)</p>
             </div>
-            <button class="ui-btn btn-green" ${locked || money < price ? 'disabled' : ''} onclick="startBuyMachine('${def.id}', ${price})">${locked ? `Cấp ${def.unlockLv}` : `${price} Xu`}</button>
+            <button class="ui-btn btn-green" ${locked || money < price ? 'disabled' : ''} onclick="startBuyMachine('${def.id}', ${price})">${locked ? `Cấp ${def.unlockLv}` : `${price.toLocaleString()} Xu`}</button>
           </div>
         `;
       });
       bodyEl.innerHTML = html;
     } else {
-      // Tab 3: KHO ĐỒ NỘI THẤT ĐÃ CẤT VÀO (LẤY RA MIỄN PHÍ 0 XU)
       if (storedFurniture.length === 0) {
         bodyEl.innerHTML = `<p style="text-align:center; color:#6d4c41; font-size:12px; padding:24px 8px;">Kho đồ đang trống.<br>Giữ 0.5s vào bàn/máy trong quán rồi bấm nút <b>📦</b> để cất vào kho (5 Xu).</p>`;
       } else {
@@ -1466,26 +2130,127 @@ function renderModalContent() {
       }
     }
   } else if (currentModalType === 'orders') {
-    titleEl.innerText = '📋 Đơn Hàng Giao Nhanh (Cày EXP)';
-    let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:8px;">Tiêu thụ nguyên liệu để nhận cục EXP lớn lên cấp nhanh!</p>`;
-    quickOrders.forEach((ord, idx) => {
-      const r = RECIPES.find(item => item.id === ord.recipeId);
-      const canFulfill = r && r.ings.every(ingId => {
-        const needed = r.ings.filter(x => x === ingId).length * ord.qty;
-        return (inventory[ingId] || 0) >= needed;
+    titleEl.innerText = '📋 Đơn Hàng Giao Nhanh (Tự Pha Vào Hộp)';
+    if (quickOrders.length === 0) {
+      bodyEl.innerHTML = `<p style="text-align:center; color:#6d4c41; font-size:12px; padding:24px 8px;">Đang chuẩn bị đơn giao hàng mới...</p>`;
+      return;
+    }
+    let html = `<p style="font-size:11px; color:#5d4037; margin-bottom:8px;">Bấm <b>Pha Vào Hộp</b> trên máy rảnh (tap máy giảm 25% TG, tối đa 2 lần/cốc). Thiếu nguyên liệu sẽ hủy cả đơn!</p>`;
+    quickOrders.forEach((ord, ordIdx) => {
+      const allDone = ord.items.every(it => it.state === 'done');
+      let itemsHtml = '';
+      ord.items.forEach((it, itemIdx) => {
+        const r = RECIPES.find(rec => rec.id === it.recipeId);
+        let btnHtml = '';
+        if (it.state === 'done') {
+          btnHtml = `<span style="color:#2e7d32; font-weight:bold;">✅ Đã vào hộp</span>`;
+        } else if (it.state === 'brewing') {
+          btnHtml = `<span style="color:#ef6c00; font-weight:bold;">⏳ Đang pha (${it.timer.toFixed(1)}s)</span>`;
+        } else {
+          const reqType = r ? r.machines[0] : 'espresso';
+          const freeMachine = machines.find(m => m.type === reqType && m.busyBy === null);
+          const tutBtnId = (ordIdx === 0 && itemIdx === 0) ? 'id="tut-brew-box-btn"' : '';
+          if (freeMachine || isTutorialMode) {
+            btnHtml = `<button ${tutBtnId} class="ui-btn btn-blue" style="padding:3px 7px; font-size:10.5px;" onclick="brewQuickOrderItem(${ordIdx}, ${itemIdx})">Pha Vào Hộp</button>`;
+          } else {
+            btnHtml = `<span style="color:#c62828; font-size:10px; font-weight:bold;">⏳ Máy bận (Tap máy!)</span>`;
+          }
+        }
+        itemsHtml += `<div class="order-sub-row"><span>${r ? r.name : ''}</span>${btnHtml}</div>`;
       });
+
       html += `
-        <div class="card-item">
-          <div class="item-info">
-            <h4>Giao ${ord.qty}x ${r ? r.name : ''}</h4>
-            <p>Thưởng: <b style="color:#2e7d32;">+${ord.coinReward} Xu</b> & <b style="color:#ef6c00;">+${ord.expReward} EXP</b></p>
+        <div class="card-item" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4 style="color:#4e342e; font-size:12px;">Đơn #${ordIdx + 1} (${ord.difficulty})</h4>
+            <span style="font-size:10.5px; font-weight:bold; color:#2e7d32;">+${ord.coinReward} Xu • +${ord.expReward} EXP</span>
           </div>
-          <button class="ui-btn btn-green" ${!canFulfill ? 'disabled' : ''} onclick="fulfillQuickOrder(${idx})">Giao Ngay</button>
+          ${itemsHtml}
+          <button class="ui-btn btn-green" style="margin-top:6px; width:100%;" ${!allDone ? 'disabled' : ''} onclick="fulfillQuickOrder(${ordIdx})">${allDone ? '🚚 Giao Đơn Hàng Ngay' : 'Chưa Pha Đủ Món Trong Hộp'}</button>
         </div>
       `;
     });
     bodyEl.innerHTML = html;
+    if (isTutorialMode && tutorialStep === 7) setTimeout(updateTutorialPointerPosition, 30);
   }
+}
+
+// --- XỬ LÝ PHA VÀO HỘP ---
+function brewQuickOrderItem(ordIdx, itemIdx) {
+  const ord = quickOrders[ordIdx];
+  if (!ord) return;
+  const it = ord.items[itemIdx];
+  if (!it || it.state !== 'pending') return;
+  const r = RECIPES.find(rec => rec.id === it.recipeId);
+  if (!r) return;
+
+  if (isTutorialMode && tutorialStep === 7) {
+    inventory[r.ings[0]] = Math.max(0, (inventory[r.ings[0]] || 1) - 1);
+    it.state = 'brewing';
+    it.timer = 2.0;
+    it.maxTimer = 2.0;
+    it.tapCount = 0;
+    document.getElementById('main-modal').style.display = 'none';
+    currentModalType = null;
+    advanceTutorial(8);
+    return;
+  }
+
+  const anyMissingInOrder = ord.items.some(sub => {
+    if (sub.state !== 'pending') return false;
+    const subRec = RECIPES.find(rec => rec.id === sub.recipeId);
+    if (!subRec) return true;
+    return subRec.ings.some(ingId => {
+      const needCount = subRec.ings.filter(x => x === ingId).length;
+      return (inventory[ingId] || 0) < needCount;
+    });
+  });
+
+  if (anyMissingInOrder) {
+    quickOrders.splice(ordIdx, 1);
+    quickOrderRefreshTimer = 8.0;
+    showToast('❌ Thiếu nguyên liệu trong kho -> Đã hủy cả đơn hàng!');
+    renderModalContent();
+    return;
+  }
+
+  const reqType = r.machines[0];
+  const freeMachine = machines.find(m => m.type === reqType && m.busyBy === null);
+  if (!freeMachine) {
+    showToast('⏳ Máy đang bận! Hãy tap tay vào máy trên sàn để làm nhanh.');
+    renderModalContent();
+    return;
+  }
+
+  r.ings.forEach(ingId => { inventory[ingId] = Math.max(0, (inventory[ingId] || 0) - 1); });
+  const def = MACHINE_DEFS[freeMachine.type] || MACHINE_DEFS.espresso;
+  const extraComplexity = Math.max(0, (r.ings.length - 1) * 1.2);
+  const tierMult = freeMachine.tier === 3 ? 0.54 : (freeMachine.tier === 2 ? 0.75 : 1.0);
+  const totalTime = Math.max(1.5, (def.baseTime + extraComplexity) * tierMult);
+
+  freeMachine.busyBy = 'quick_order';
+  it.state = 'brewing';
+  it.machineId = freeMachine.id;
+  it.timer = totalTime;
+  it.maxTimer = totalTime;
+  it.tapCount = 0;
+
+  saveGameState();
+  renderModalContent();
+  showToast(`☕ Đang pha ${r.name} vào hộp (${totalTime.toFixed(1)}s)...`);
+}
+
+function fulfillQuickOrder(idx) {
+  const ord = quickOrders[idx];
+  if (!ord || !ord.items.every(it => it.state === 'done')) return;
+  money += ord.coinReward;
+  showToast(`🚚 Giao đơn thành công: +${ord.coinReward} Xu & +${ord.expReward} EXP!`);
+  addExp(ord.expReward);
+  quickOrders.splice(idx, 1);
+  if (quickOrders.length === 0) refreshQuickOrders();
+  updateHUD();
+  saveGameState();
+  renderModalContent();
 }
 
 // --- HÀNH ĐỘNG TRONG MODAL ---
@@ -1526,6 +2291,12 @@ function buyIngredientPack(ingId) {
   updateHUD();
   saveGameState();
   renderModalContent();
+
+  if (isTutorialMode && tutorialStep === 2 && ingId === 'coffee') {
+    document.getElementById('main-modal').style.display = 'none';
+    currentModalType = null;
+    advanceTutorial(3);
+  }
 }
 
 function unlockRecipeWithGem(recipeId, cost) {
@@ -1584,24 +2355,7 @@ function adjustRecipePrice(recipeId, delta) {
   renderModalContent();
 }
 
-function fulfillQuickOrder(idx) {
-  const ord = quickOrders[idx];
-  const r = RECIPES.find(item => item.id === ord.recipeId);
-  if (!r) return;
-  r.ings.forEach(ingId => {
-    inventory[ingId] = Math.max(0, (inventory[ingId] || 0) - ord.qty);
-  });
-  money += ord.coinReward;
-  showToast(`🚚 Giao đơn thành công: +${ord.coinReward} Xu & +${ord.expReward} EXP!`);
-  addExp(ord.expReward);
-  quickOrders.splice(idx, 1);
-  if (quickOrders.length === 0) refreshQuickOrders();
-  updateHUD();
-  saveGameState();
-  renderModalContent();
-}
-
-// --- MUA, ĐẶT, DI CHUYỂN & CẤT VÀO KHO ---
+// --- MUA, ĐẶT, DI CHUYỂN, CẤT KHO & BÁN 50% GIÁ ---
 function getIslandFrontCell(ic) {
   return ic.frontDir === 'left'
     ? { col: ic.col - 1, row: ic.row }
@@ -1616,13 +2370,14 @@ function startBuyTable(capacity, price) {
 
   placingItem = {
     kind: 'table',
-    col: Math.min(5, maxCol - 2),
-    row: Math.min(5, maxRow - 2),
+    col: Math.min(4, maxCol - 1),
+    row: Math.min(5, maxRow - 1),
     orientation: 'vertical',
     capacity,
     tier: 1,
     tipAmount: 0,
     rareLeafDrop: null,
+    buyPrice: price,
     price,
     isMoving: false,
     fromStorage: false
@@ -1640,9 +2395,10 @@ function startBuyIslandCounter(price) {
 
   placingItem = {
     kind: 'island',
-    col: Math.min(6, maxCol - 2),
-    row: Math.min(5, maxRow - 2),
+    col: Math.min(6, maxCol - 1),
+    row: Math.min(5, maxRow - 1),
     frontDir: 'down',
+    buyPrice: price,
     price,
     isMoving: false,
     fromStorage: false
@@ -1661,9 +2417,10 @@ function startBuyMachine(type, price) {
   placingItem = {
     kind: 'machine',
     type,
-    col: Math.min(6, maxCol - 2),
-    row: Math.min(3, maxRow - 2),
+    col: Math.min(6, maxCol - 1),
+    row: Math.min(3, maxRow - 1),
     tier: 1,
+    buyPrice: price,
     price,
     isMoving: false,
     fromStorage: false
@@ -1673,7 +2430,6 @@ function startBuyMachine(type, price) {
   updateFloatingButtonsPos();
 }
 
-// Lấy đồ từ Kho Đồ ra đặt lại (Miễn phí 0 Xu)
 function retrieveFromStorage(idx) {
   const item = storedFurniture[idx];
   if (!item) return;
@@ -1683,13 +2439,14 @@ function retrieveFromStorage(idx) {
   if (item.kind === 'table') {
     placingItem = {
       kind: 'table',
-      col: Math.min(5, maxCol - 2),
-      row: Math.min(5, maxRow - 2),
+      col: Math.min(4, maxCol - 1),
+      row: Math.min(5, maxRow - 1),
       orientation: item.data.orientation || 'vertical',
       capacity: item.data.capacity,
       tier: item.data.tier || 1,
       tipAmount: 0,
       rareLeafDrop: null,
+      buyPrice: item.data.buyPrice || 100,
       price: 0,
       isMoving: false,
       fromStorage: true,
@@ -1700,9 +2457,10 @@ function retrieveFromStorage(idx) {
       kind: 'machine',
       origId: item.data.id,
       type: item.data.type,
-      col: Math.min(6, maxCol - 2),
-      row: Math.min(3, maxRow - 2),
+      col: Math.min(6, maxCol - 1),
+      row: Math.min(3, maxRow - 1),
       tier: item.data.tier || 1,
+      buyPrice: item.data.buyPrice || 150,
       price: 0,
       isMoving: false,
       fromStorage: true,
@@ -1712,9 +2470,10 @@ function retrieveFromStorage(idx) {
     placingItem = {
       kind: 'island',
       origId: item.data.id,
-      col: Math.min(6, maxCol - 2),
-      row: Math.min(5, maxRow - 2),
+      col: Math.min(6, maxCol - 1),
+      row: Math.min(5, maxRow - 1),
       frontDir: item.data.frontDir || 'down',
+      buyPrice: item.data.buyPrice || 140,
       price: 0,
       isMoving: false,
       fromStorage: true,
@@ -1727,28 +2486,26 @@ function retrieveFromStorage(idx) {
   updateFloatingButtonsPos();
 }
 
-// Cất vật phẩm đang di dời vào Kho Đồ (Tốn 5 Xu)
 function stashPlacingItem() {
   if (!placingItem || !placingItem.isMoving) return;
-  // Hoàn lại 5 Xu phí di dời ban đầu rồi trừ 5 Xu phí cất kho (tức giữ nguyên số tiền đã trừ 5 Xu)
   const o = placingItem.originalState;
   if (placingItem.kind === 'table') {
     storedFurniture.push({
       id: nextEntityId++,
       kind: 'table',
-      data: { capacity: o.capacity, tier: o.tier, orientation: o.orientation }
+      data: { capacity: o.capacity, tier: o.tier, orientation: o.orientation, buyPrice: o.buyPrice }
     });
   } else if (placingItem.kind === 'machine') {
     storedFurniture.push({
       id: nextEntityId++,
       kind: 'machine',
-      data: { id: o.id, type: o.type, tier: o.tier }
+      data: { id: o.id, type: o.type, tier: o.tier, buyPrice: o.buyPrice }
     });
   } else if (placingItem.kind === 'island') {
     storedFurniture.push({
       id: nextEntityId++,
       kind: 'island',
-      data: { id: o.id, frontDir: o.frontDir }
+      data: { id: o.id, frontDir: o.frontDir, buyPrice: o.buyPrice }
     });
   }
 
@@ -1758,6 +2515,20 @@ function stashPlacingItem() {
   updateHUD();
   saveGameState();
   showToast('📦 Đã cất vào Kho Đồ (5 Xu)! Lấy ra miễn phí trong Cửa Hàng.');
+}
+
+function sellPlacingItem() {
+  if (!placingItem || !placingItem.isMoving) return;
+  const o = placingItem.originalState;
+  const refund = Math.max(10, Math.round((o.buyPrice || 100) * 0.5));
+  money += 5 + refund;
+  placingItem = null;
+  updateFloatingButtonsPos();
+  document.getElementById('controls').style.display = 'grid';
+  refreshQuickOrders();
+  updateHUD();
+  saveGameState();
+  showToast(`💰 Đã bán đồ vật, nhận lại +${refund.toLocaleString()} Xu (50%)!`);
 }
 
 function rotatePlacingItem() {
@@ -1813,19 +2584,19 @@ function isCellInIslandFrontZone(col, row) {
 function isValidPlacement(item) {
   const fp = getPlacingFootprint(item);
   const all = [...fp.cells, ...fp.seats];
-  const limitC = maxCol - 2;
-  const limitR = maxRow - 2;
+  const minC = 2, maxC = maxCol - 1;
+  const minR = 3, maxR = maxRow - 1;
 
   for (const cell of all) {
-    if (cell.col < 3 || cell.col > limitC || cell.row < 3 || cell.row > limitR) return false;
-    if (cell.col === DOOR_COL && cell.row === DOOR_ROW + 1) return false;
+    if (cell.col < minC || cell.col > maxC || cell.row < minR || cell.row > maxR) return false;
+    if (cell.col === DOOR_COL && cell.row === 3) return false;
     if (isCellOccupiedByAnyObject(cell.col, cell.row)) return false;
     if (isCellInIslandFrontZone(cell.col, cell.row)) return false;
   }
 
   if (item.kind === 'island') {
     const f = fp.reservedFront[0];
-    if (f.col < 3 || f.col > limitC || f.row < 3 || f.row > limitR) return false;
+    if (f.col < minC || f.col > maxC || f.row < minR || f.row > maxR) return false;
     if (isCellOccupiedByAnyObject(f.col, f.row)) return false;
     const adjMachine = machines.some(m => Math.abs(m.col - item.col) + Math.abs(m.row - item.row) <= 1);
     if (adjMachine) return false;
@@ -1844,7 +2615,7 @@ function updatePlacementValidity() {
   document.getElementById('confirm-place-btn').disabled = !isValidPlacement(placingItem);
 }
 
-function placeFurnitureData(col, row, orientation, capacity = 2, tier = 1, tipAmount = 0, rareLeafDrop = null) {
+function placeFurnitureData(col, row, orientation, capacity = 2, tier = 1, tipAmount = 0, rareLeafDrop = null, buyPrice = 100) {
   const fp = getPlacingFootprint({ kind: 'table', col, row, orientation, capacity });
   const tId = nextEntityId++;
   const sIds = [];
@@ -1853,20 +2624,20 @@ function placeFurnitureData(col, row, orientation, capacity = 2, tier = 1, tipAm
     sIds.push(sId);
     seats.push({ id: sId, tableId: tId, col: s.col, row: s.row, occupiedBy: null, dir: s.dir });
   });
-  tables.push({ id: tId, col, row, orientation, capacity, tier, tipAmount, rareLeafDrop, seatIds: sIds });
+  tables.push({ id: tId, col, row, orientation, capacity, tier, tipAmount, rareLeafDrop, buyPrice, seatIds: sIds });
 }
 
 function confirmPlacement() {
   if (!placingItem || !isValidPlacement(placingItem)) return;
   if (placingItem.kind === 'island') {
-    islandCounters.push({ id: placingItem.origId || nextEntityId++, col: placingItem.col, row: placingItem.row, frontDir: placingItem.frontDir, heldOrder: null });
+    islandCounters.push({ id: placingItem.origId || nextEntityId++, col: placingItem.col, row: placingItem.row, frontDir: placingItem.frontDir, heldOrder: null, buyPrice: placingItem.buyPrice || 140 });
     if (!placingItem.isMoving && !placingItem.fromStorage) addExp(40);
   } else if (placingItem.kind === 'machine') {
-    machines.push({ id: placingItem.origId || nextEntityId++, type: placingItem.type, col: placingItem.col, row: placingItem.row, tier: placingItem.tier, busyBy: null });
+    machines.push({ id: placingItem.origId || nextEntityId++, type: placingItem.type, col: placingItem.col, row: placingItem.row, tier: placingItem.tier, busyBy: null, buyPrice: placingItem.buyPrice || 150 });
     refreshQuickOrders();
     if (!placingItem.isMoving && !placingItem.fromStorage) addExp(50);
   } else {
-    placeFurnitureData(placingItem.col, placingItem.row, placingItem.orientation, placingItem.capacity, placingItem.tier, placingItem.tipAmount, placingItem.rareLeafDrop);
+    placeFurnitureData(placingItem.col, placingItem.row, placingItem.orientation, placingItem.capacity, placingItem.tier, placingItem.tipAmount, placingItem.rareLeafDrop, placingItem.buyPrice || 100);
     if (!placingItem.isMoving && !placingItem.fromStorage) addExp(placingItem.capacity === 4 ? 60 : 30);
   }
   placingItem = null;
@@ -1885,11 +2656,11 @@ function cancelPlacement() {
     money += 5;
     const o = placingItem.originalState;
     if (placingItem.kind === 'machine') {
-      machines.push({ id: o.id, type: o.type, col: o.col, row: o.row, tier: o.tier, busyBy: null });
+      machines.push({ id: o.id, type: o.type, col: o.col, row: o.row, tier: o.tier, busyBy: null, buyPrice: o.buyPrice });
     } else if (placingItem.kind === 'island') {
-      islandCounters.push({ id: o.id, col: o.col, row: o.row, frontDir: o.frontDir, heldOrder: null });
+      islandCounters.push({ id: o.id, col: o.col, row: o.row, frontDir: o.frontDir, heldOrder: null, buyPrice: o.buyPrice });
     } else {
-      placeFurnitureData(o.col, o.row, o.orientation, o.capacity, o.tier, o.tipAmount, o.rareLeafDrop);
+      placeFurnitureData(o.col, o.row, o.orientation, o.capacity, o.tier, o.tipAmount, o.rareLeafDrop, o.buyPrice);
     }
   } else {
     money += placingItem.price;
@@ -1927,7 +2698,7 @@ function expandDirection(axis) {
     maxCol += 2;
     colExpandCount++;
     addExp(120);
-  } else if (axis === 'row' && maxRow < MAX_LIMIT_COORD) {
+  } else if (axis === 'row' && maxRow < MAX_LIMIT_COORD + 1) {
     money -= milestone.cost;
     maxRow += 2;
     rowExpandCount++;
@@ -1951,13 +2722,13 @@ function updateExpandArrowsPos() {
 
   const total = colExpandCount + rowExpandCount;
   const ms = EXPANSION_MILESTONES[total];
-  const label = !ms ? 'Tối Đa' : (level < ms.lv ? `Cấp ${ms.lv}` : `+2 Ô (${ms.cost} Xu)`);
+  const label = !ms ? 'Tối Đa' : (level < ms.lv ? `Cấp ${ms.lv}` : `+2 Ô (${ms.cost.toLocaleString()} Xu)`);
   const dis = !ms || level < ms.lv || money < ms.cost;
 
   document.getElementById('price-expand-col').innerText = maxCol >= MAX_LIMIT_COORD ? 'Tối Đa' : label;
   btnCol.disabled = maxCol >= MAX_LIMIT_COORD || dis;
-  document.getElementById('price-expand-row').innerText = maxRow >= MAX_LIMIT_COORD ? 'Tối Đa' : label;
-  btnRow.disabled = maxRow >= MAX_LIMIT_COORD || dis;
+  document.getElementById('price-expand-row').innerText = maxRow >= MAX_LIMIT_COORD + 1 ? 'Tối Đa' : label;
+  btnRow.disabled = maxRow >= MAX_LIMIT_COORD + 1 || dis;
 }
 
 function updateFloatingButtonsPos() {
@@ -1970,6 +2741,7 @@ function updateFloatingButtonsPos() {
   const showRot = (placingItem.kind === 'table' && placingItem.capacity !== 4) || placingItem.kind === 'island';
   document.getElementById('rotate-place-btn').style.display = showRot ? 'flex' : 'none';
   document.getElementById('stash-place-btn').style.display = placingItem.isMoving ? 'flex' : 'none';
+  document.getElementById('sell-place-btn').style.display = placingItem.isMoving ? 'flex' : 'none';
 }
 
 // --- POPOVER NÂNG CẤP BÀN & MÁY ---
@@ -2010,9 +2782,9 @@ function updateUpgradePopoverPos() {
       upgBtn.innerText = 'Tối Đa'; upgBtn.disabled = true;
     } else {
       const reqCups = m.tier === 1 ? 250 : 800;
-      const cost = m.tier === 1 ? def.basePrice * 4 : def.basePrice * 12;
-      document.getElementById('upg-desc').innerText = `Cốc đã pha: ${brewed}/${reqCups} (Giữ 0.5s để dời)`;
-      upgBtn.innerText = brewed < reqCups ? `${brewed}/${reqCups}` : `⬆️ ${cost} Xu`;
+      const cost = Math.round(def.basePrice * (m.tier === 1 ? 2.5 : 6.0));
+      document.getElementById('upg-desc').innerText = `Cốc đã pha: ${brewed}/${reqCups} (Giữ 0.5s để dời/bán)`;
+      upgBtn.innerText = brewed < reqCups ? `${brewed}/${reqCups}` : `⬆️ ${cost.toLocaleString()} Xu`;
       upgBtn.disabled = brewed < reqCups || money < cost;
     }
   }
@@ -2033,6 +2805,7 @@ function confirmSelectedUpgrade() {
     if (level < nextT.unlockLv || money < cost) return;
     money -= cost;
     t.tier++;
+    t.buyPrice = (t.buyPrice || 100) + cost;
     spawnFloatingText(t.col + 0.5, t.row + 0.5, `Lv.${t.tier} ${nextT.name}!`, '#80deea');
     addExp(t.capacity === 4 ? 80 : 45);
   } else if (selectedObjectForUpgrade.kind === 'machine') {
@@ -2040,10 +2813,11 @@ function confirmSelectedUpgrade() {
     if (!m || m.tier >= 3) return;
     const reqCups = m.tier === 1 ? 250 : 800;
     const def = MACHINE_DEFS[m.type];
-    const cost = m.tier === 1 ? def.basePrice * 4 : def.basePrice * 12;
+    const cost = Math.round(def.basePrice * (m.tier === 1 ? 2.5 : 6.0));
     if ((machineBrewCounts[m.type] || 0) < reqCups || money < cost) return;
     money -= cost;
     m.tier++;
+    m.buyPrice = (m.buyPrice || def.basePrice) + cost;
     spawnFloatingText(m.col + 0.5, m.row + 0.5, `Máy Lv.${m.tier}!`, '#ffd54f');
     addExp(120);
   }
@@ -2052,7 +2826,7 @@ function confirmSelectedUpgrade() {
   saveGameState();
 }
 
-// --- XỬ LÝ NHẬN ĐƠN HÀNG ---
+// --- XỬ LÝ NHẬN ĐƠN HÀNG & RESET VÒNG TRÒN SANG ĐỢI ĐỒ ---
 function processCustomerOrderImmediate(cust, ord) {
   const r = RECIPES.find(item => item.id === ord.recipeId);
   if (!cust || !r) { removeOrder(ord.id); return; }
@@ -2065,20 +2839,27 @@ function processCustomerOrderImmediate(cust, ord) {
       ? `Dạ quán tạm hết ${INGREDIENTS[missingIng].name} rồi ạ!`
       : 'Dạ món này quán tạm hết nguyên liệu ạ!';
     showToast(`💬 Phục vụ: "${msg}"`);
+    const startC = cust.seat ? cust.seat.col : Math.round(cust.col);
+    const startR = cust.seat ? cust.seat.row : Math.round(cust.row);
     if (cust.seat) cust.seat.occupiedBy = null;
+    cust.seat = null;
     cust.state = 'leaving';
     cust.speechText = 'Tiếc quá, đành hôm khác vậy!';
     cust.speechTimer = 2.8;
     const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
-    cust.path = [...(findPathInsideCafe(cust.seat.col, cust.seat.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+    cust.path = [...(findPathInsideCafe(startC, startR, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
     removeOrder(ord.id);
     wakeOutsideQueue();
     return;
   }
 
   r.ings.forEach(id => { inventory[id] = Math.max(0, inventory[id] - 1); });
+
   cust.state = 'waiting_food';
+  cust.patienceMax = cust.isVip ? 18.0 : 22.0;
+  cust.patienceLeft = cust.patienceMax;
   ord.state = 'need_brew';
+  ord.tapCount = 0;
 }
 
 // --- ZOOM IN / ZOOM OUT CHUẨN XÁC ---
@@ -2107,22 +2888,24 @@ function applyZoom(newZoom, cx, cy) {
   if (placingItem) updateFloatingButtonsPos();
   if (isExpandMode) updateExpandArrowsPos();
   if (selectedObjectForUpgrade) updateUpgradePopoverPos();
+  if (isTutorialMode) updateTutorialPointerPosition();
 }
 
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
+  if (isTutorialMode) return;
   const rect = canvas.getBoundingClientRect();
   applyZoom(camZoom + (e.deltaY < 0 ? 0.08 : -0.08), e.clientX - rect.left, e.clientY - rect.top);
 }, { passive: false });
 
 canvas.addEventListener('pointerdown', e => {
-  if (isDayEnded) return;
+  if (isDayEnded || isOnHomeScreen) return;
   const rect = canvas.getBoundingClientRect();
   const sx = e.clientX - rect.left;
   const sy = e.clientY - rect.top;
   activePointers.set(e.pointerId, { x: sx, y: sy });
 
-  if (activePointers.size === 2) {
+  if (activePointers.size === 2 && !isTutorialMode) {
     isDragging = false; isPanning = false; holdState.obj = null;
     const pts = Array.from(activePointers.values());
     initialPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
@@ -2133,7 +2916,38 @@ canvas.addEventListener('pointerdown', e => {
   if (placingItem) { isDragging = true; movePlacingToPointer(e); return; }
 
   if (!isExpandMode) {
-    // 1. Nhặt Túi Lá Hiếm trên bàn
+    // 1. Nhặt rác trên sàn
+    const trashIdx = floorTrash.findIndex(tr => {
+      const p = gridToScreen(tr.col + 0.5, tr.row + 0.5);
+      return Math.hypot(sx - p.x, sy - p.y) <= 28 * camZoom;
+    });
+    if (trashIdx !== -1) {
+      const tr = floorTrash[trashIdx];
+      floorTrash.splice(trashIdx, 1);
+      money += 5;
+      dailyStats.revenue += 5;
+      spawnFloatingText(tr.col + 0.5, tr.row + 0.5, '🧹 Quét sạch +5 Xu!', '#a5d6a7');
+      addExp(5);
+      updateHUD();
+      if (isTutorialMode && tutorialStep === 5) advanceTutorial(6);
+      return;
+    }
+
+    // 2. Vỗ vai cổ vũ nhân viên đang ngủ gật (💤)
+    const sleepyWorker = workerEntities.find(w => {
+      if (!w.isSleepy) return false;
+      const p = gridToScreen(w.col + 0.5, w.row + 0.5);
+      return Math.hypot(sx - p.x, sy - (p.y - 16 * camZoom)) <= 28 * camZoom;
+    });
+    if (sleepyWorker) {
+      sleepyWorker.isSleepy = false;
+      sleepyWorker.boostTimer = 15.0;
+      sleepyWorker.energyTimer = 42.0;
+      spawnFloatingText(sleepyWorker.col + 0.5, sleepyWorker.row + 0.5, '👏 Hưng phấn 15s!', '#ffd54f');
+      return;
+    }
+
+    // 3. Nhặt Túi Lá Hiếm trên bàn
     const leafTable = tables.find(t => {
       if (!t.rareLeafDrop) return false;
       const p = gridToScreen(t.col + 0.5, t.row + 0.5);
@@ -2150,7 +2964,7 @@ canvas.addEventListener('pointerdown', e => {
       return;
     }
 
-    // 2. Nhặt đồng xu Tip trên bàn
+    // 4. Nhặt đồng xu Tip trên bàn
     const tippedTable = tables.find(t => {
       if (!t.tipAmount || t.tipAmount <= 0) return false;
       const p = gridToScreen(t.col + 0.5, t.row + 0.5);
@@ -2167,11 +2981,11 @@ canvas.addEventListener('pointerdown', e => {
       return;
     }
 
-    // 3. ACTIVE TAP: Chạm trực tiếp vào Khách đang đợi gọi món -> Ghi order tức thì
+    // 5. ACTIVE TAP: Chạm trực tiếp vào Khách đang đợi gọi món -> Ghi order tức thì
     const orderingCustomer = customers.find(c => {
       if (c.state !== 'waiting_order') return false;
       const p = gridToScreen(c.col + 0.5, c.row + 0.5);
-      return Math.hypot(sx - p.x, sy - (p.y - 16 * camZoom)) <= 26 * camZoom;
+      return Math.hypot(sx - p.x, sy - (p.y - 16 * camZoom)) <= 30 * camZoom;
     });
     if (orderingCustomer) {
       const ord = activeOrders.find(o => o.customerId === orderingCustomer.id && (o.state === 'need_order' || o.state === 'ordering'));
@@ -2179,26 +2993,61 @@ canvas.addEventListener('pointerdown', e => {
         const assignedWorker = workerEntities.find(w => w.targetOrder && w.targetOrder.id === ord.id);
         if (assignedWorker) {
           assignedWorker.targetOrder = null;
+          assignedWorker.serviceSpot = null;
           assignedWorker.state = 'idle';
           assignedWorker.path = [];
         }
         spawnFloatingText(orderingCustomer.col + 0.5, orderingCustomer.row + 0.5, '✍️ Đã nhận đơn!', '#81d4fa');
         processCustomerOrderImmediate(orderingCustomer, ord);
+        if (isTutorialMode && tutorialStep === 3) advanceTutorial(4);
         return;
       }
     }
 
-    // 4. Chạm vào Máy pha chế (Tap giảm 1/2 TG khi đang pha, giữ 0.5s để dời/cất kho, thả nhanh nâng cấp)
+    // 6. Chạm vào Máy pha chế -> Giảm 1/4 thời gian còn lại (Tối đa 2 lần/cốc)
     const clickedMachine = machines.find(m => {
       const p = gridToScreen(m.col + 0.5, m.row + 0.5);
-      return Math.hypot(sx - p.x, sy - (p.y - 10 * camZoom)) <= 26 * camZoom;
+      return Math.hypot(sx - p.x, sy - (p.y - 10 * camZoom)) <= 30 * camZoom;
     });
     if (clickedMachine) {
+      if (isTutorialMode && tutorialStep === 4) {
+        const brewingWorker = workerEntities.find(w => w.state === 'brewing' && w.targetMachine && w.targetMachine.id === clickedMachine.id);
+        if (brewingWorker) {
+          brewingWorker.actionTimer = Math.max(0.2, brewingWorker.actionTimer * 0.75);
+          if (brewingWorker.targetOrder) brewingWorker.targetOrder.tapCount = 1;
+        }
+        spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, '⚡ -25% TG (1/2)!', '#69f0ae');
+        advanceTutorial(5);
+        return;
+      }
+      if (clickedMachine.busyBy === 'quick_order') {
+        for (const ord of quickOrders) {
+          const it = ord.items.find(sub => sub.state === 'brewing' && sub.machineId === clickedMachine.id);
+          if (it) {
+            const currentTaps = it.tapCount || 0;
+            if (currentTaps >= MAX_ACTIVE_TAP_PER_CUP) {
+              spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, '⚠️ Tối đa 2 lần/cốc!', '#ffb74d');
+            } else {
+              it.tapCount = currentTaps + 1;
+              it.timer = Math.max(0.05, it.timer * 0.75);
+              spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, `⚡ -25% TG (${it.tapCount}/2)!`, '#69f0ae');
+            }
+            return;
+          }
+        }
+      }
       const brewingWorker = workerEntities.find(w => w.state === 'brewing' && w.targetMachine && w.targetMachine.id === clickedMachine.id);
       if (clickedMachine.busyBy !== null && brewingWorker) {
-        brewingWorker.actionTimer = Math.max(0.05, brewingWorker.actionTimer * 0.5);
-        spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, '⚡ -50% TG!', '#69f0ae');
-      } else {
+        const ord = brewingWorker.targetOrder;
+        const currentTaps = ord ? (ord.tapCount || 0) : 0;
+        if (currentTaps >= MAX_ACTIVE_TAP_PER_CUP) {
+          spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, '⚠️ Tối đa 2 lần/cốc!', '#ffb74d');
+        } else {
+          if (ord) ord.tapCount = currentTaps + 1;
+          brewingWorker.actionTimer = Math.max(0.05, brewingWorker.actionTimer * 0.75);
+          spawnFloatingText(clickedMachine.col + 0.5, clickedMachine.row + 0.5, `⚡ -25% TG (${currentTaps + 1}/2)!`, '#69f0ae');
+        }
+      } else if (!isTutorialMode) {
         holdState.obj = clickedMachine;
         holdState.kind = 'machine';
         holdState.timer = 0;
@@ -2208,35 +3057,38 @@ canvas.addEventListener('pointerdown', e => {
       return;
     }
 
-    // 5. Chạm vào Bàn Đảo -> Giữ 0.5s để di dời hoặc cất kho
-    const clickedIsland = islandCounters.find(ic => {
-      const p = gridToScreen(ic.col + 0.5, ic.row + 0.5);
-      return Math.hypot(sx - p.x, sy - (p.y - 8 * camZoom)) <= 26 * camZoom;
-    });
-    if (clickedIsland) {
-      holdState.obj = clickedIsland;
-      holdState.kind = 'island';
-      holdState.timer = 0;
-      holdState.startX = sx;
-      holdState.startY = sy;
-      return;
-    }
+    if (!isTutorialMode) {
+      // 7. Chạm vào Bàn Đảo
+      const clickedIsland = islandCounters.find(ic => {
+        const p = gridToScreen(ic.col + 0.5, ic.row + 0.5);
+        return Math.hypot(sx - p.x, sy - (p.y - 8 * camZoom)) <= 26 * camZoom;
+      });
+      if (clickedIsland) {
+        holdState.obj = clickedIsland;
+        holdState.kind = 'island';
+        holdState.timer = 0;
+        holdState.startX = sx;
+        holdState.startY = sy;
+        return;
+      }
 
-    // 6. Chạm vào Bàn khách -> Giữ 0.5s để di dời/cất kho hoặc thả nhanh nâng cấp
-    const clickedTable = tables.find(t => {
-      const p = gridToScreen(t.col + 0.5, t.row + 0.5);
-      return Math.hypot(sx - p.x, sy - (p.y - 8 * camZoom)) <= 28 * camZoom;
-    });
-    if (clickedTable) {
-      holdState.obj = clickedTable;
-      holdState.kind = 'table';
-      holdState.timer = 0;
-      holdState.startX = sx;
-      holdState.startY = sy;
-      return;
+      // 8. Chạm vào Bàn khách
+      const clickedTable = tables.find(t => {
+        const p = gridToScreen(t.col + 0.5, t.row + 0.5);
+        return Math.hypot(sx - p.x, sy - (p.y - 8 * camZoom)) <= 28 * camZoom;
+      });
+      if (clickedTable) {
+        holdState.obj = clickedTable;
+        holdState.kind = 'table';
+        holdState.timer = 0;
+        holdState.startX = sx;
+        holdState.startY = sy;
+        return;
+      }
     }
   }
 
+  if (isTutorialMode) return;
   closeUpgradePopover();
   isPanning = true;
   panStartX = sx; panStartY = sy; camStartX = camX; camStartY = camY;
@@ -2275,7 +3127,7 @@ canvas.addEventListener('pointermove', e => {
 function handlePointerEnd(e) {
   activePointers.delete(e.pointerId);
   if (activePointers.size < 2) initialPinchDist = null;
-  if (holdState.obj && holdState.timer < 0.32) {
+  if (holdState.obj && holdState.timer < 0.32 && !isTutorialMode) {
     if (holdState.kind === 'table' || holdState.kind === 'machine') {
       selectedObjectForUpgrade = { kind: holdState.kind, id: holdState.obj.id };
       updateUpgradePopoverPos();
@@ -2289,13 +3141,13 @@ window.addEventListener('pointercancel', handlePointerEnd);
 function movePlacingToPointer(e) {
   const rect = canvas.getBoundingClientRect();
   const gp = screenToGrid(e.clientX - rect.left, e.clientY - rect.top);
-  placingItem.col = Math.max(3, Math.min(maxCol - 2, gp.col));
-  placingItem.row = Math.max(3, Math.min(maxRow - 2, gp.row));
+  placingItem.col = Math.max(2, Math.min(maxCol - 1, gp.col));
+  placingItem.row = Math.max(3, Math.min(maxRow - 1, gp.row));
   updatePlacementValidity();
   updateFloatingButtonsPos();
 }
 
-// --- TÌM ĐƯỜNG BFS ---
+// --- TÌM ĐƯỜNG BFS & ĐỊNH TUYẾN PHÍA ĐỐI DIỆN TƯỜNG KHI BÀN SÁT TƯỜNG ---
 function findPathInsideCafe(startCol, startRow, endCol, endRow, allowAdjacent = false) {
   const sC = Math.round(startCol), sR = Math.round(startRow);
   const blocked = new Set();
@@ -2326,7 +3178,72 @@ function findPathInsideCafe(startCol, startRow, endCol, endRow, allowAdjacent = 
   return null;
 }
 
-// --- HỆ THỐNG KHÁCH HÀNG & CHỌN MÓN ---
+function findServiceSpotForCustomer(worker, cust) {
+  if (!cust || !cust.seat) return null;
+  const s = cust.seat;
+  const t = tables.find(tb => tb.id === s.tableId);
+  const limitC = maxCol - 1, limitR = maxRow - 1;
+
+  const isWalkable = (c, r) => {
+    if (c < 2 || c > limitC || r < 3 || r > limitR) return false;
+    return !isCellOccupiedByAnyObject(c, r);
+  };
+
+  const candidates = [];
+  const rawSpots = [
+    { col: s.col + 1, row: s.row },
+    { col: s.col,     row: s.row + 1 },
+    { col: s.col - 1, row: s.row },
+    { col: s.col,     row: s.row - 1 }
+  ];
+  if (t) {
+    rawSpots.push(
+      { col: t.col + 1, row: t.row },
+      { col: t.col,     row: t.row + 1 },
+      { col: t.col - 1, row: t.row },
+      { col: t.col,     row: t.row - 1 }
+    );
+  }
+
+  const seen = new Set();
+  for (const sp of rawSpots) {
+    const k = `${sp.col},${sp.row}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    if (!isWalkable(sp.col, sp.row)) continue;
+
+    const awayFromWallsScore = (sp.col > 2 ? 2 : 0) + (sp.row > 3 ? 2 : 0);
+    candidates.push({ col: sp.col, row: sp.row, score: awayFromWallsScore });
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+
+  for (const cand of candidates) {
+    const path = findPathInsideCafe(worker.col, worker.row, cand.col, cand.row, false);
+    if (path) return { spot: { col: cand.col, row: cand.row }, path };
+  }
+  return null;
+}
+
+// --- SINH RÁC NGẪU NHIÊN TRÊN LỐI ĐI ---
+function spawnRandomFloorTrash() {
+  if (floorTrash.length >= 2 || isTutorialMode) return;
+  const freeWalkCells = [];
+  for (let c = 2; c < maxCol; c++) {
+    for (let r = 3; r < maxRow; r++) {
+      if (c === DOOR_COL && r === 3) continue;
+      if (!isCellOccupiedByAnyObject(c, r) && !floorTrash.some(tr => tr.col === c && tr.row === r)) {
+        freeWalkCells.push({ col: c, row: r });
+      }
+    }
+  }
+  if (freeWalkCells.length > 0) {
+    const chosen = freeWalkCells[Math.floor(Math.random() * freeWalkCells.length)];
+    floorTrash.push({ id: nextEntityId++, col: chosen.col, row: chosen.row });
+  }
+}
+
+// --- HỆ THỐNG KHÁCH HÀNG & TÌM GHẾ TRỐNG CHUẨN XÁC ---
 const customers = [];
 const outsideQueue = [];
 let nextGroupId = 1;
@@ -2435,10 +3352,11 @@ function admitGroupIntoCafe(members, plan) {
     const chosen = plan[idx];
     chosen.seat.occupiedBy = m.id;
     m.seat = chosen.seat;
+    m.tableId = chosen.seat.tableId;
     m.state = 'walking_in';
     m.waitTimer = 0;
     m.desiredRecipe = pickOrderForCustomer(m.isVip);
-    m.patienceMax = m.isVip ? 16.0 : 19.0;
+    m.patienceMax = m.isVip ? 7.5 : 9.0;
     m.patienceLeft = m.patienceMax;
     m.hasOrdered = false;
     m.hasFood = false;
@@ -2461,7 +3379,7 @@ function makeGroupLeaveOutside(members, customQuote = null) {
 }
 
 function spawnCustomerWave() {
-  if (placingItem || isExpandMode || isDayEnded) return;
+  if (placingItem || isExpandMode || isDayEnded || isOnHomeScreen || isTutorialMode) return;
   if (outsideQueue.length >= MAX_OUTSIDE_QUEUE) return;
 
   const maxVipToday = tables.some(t => t.tier >= 3) ? 2 : 1;
@@ -2496,14 +3414,16 @@ function spawnCustomerWave() {
       path: [],
       state: 'approaching_door',
       seat: null,
+      tableId: null,
       waitTimer: 0,
-      patienceMax: 19,
-      patienceLeft: 19,
+      patienceMax: 9.0,
+      patienceLeft: 9.0,
       stayTimer: 0,
       maxStay: 7.5,
       desiredRecipe: null,
       hasOrdered: false,
       hasFood: false,
+      isRunningAway: false,
       speechText: null,
       speechTimer: 0,
       ...createAppearance(isVip),
@@ -2513,7 +3433,7 @@ function spawnCustomerWave() {
   }
 }
 
-// --- ĐIỀU PHỐI ĐỘC LẬP TỪNG NHÂN VIÊN ĐÃ THUÊ + CHỦ QUÁN ---
+// --- ĐIỀU PHỐI 3 CHỨC DANH NHÂN VIÊN + CHỦ QUÁN ---
 function findNearestEmptyIsland(fromCol, fromRow) {
   const emptyList = islandCounters.filter(ic => ic.heldOrder === null && !workerEntities.some(w => w.targetIsland && w.targetIsland.id === ic.id && w.state === 'to_island_drop'));
   if (emptyList.length === 0) return null;
@@ -2522,13 +3442,31 @@ function findNearestEmptyIsland(fromCol, fromRow) {
 }
 
 function updateSingleWorker(w, dt) {
-  const isBaristaRole = w.role === 'barista' || w.role === 'owner';
-  const isWaiterRole = w.role === 'waiter' || w.role === 'owner';
-  const moveSpd = (w.role === 'barista' ? getBaristaSpeed(w.stars) : getWaiterSpeed(w.stars)) * dt;
+  if (w.stunTimer > 0) {
+    if (!isTutorialMode) w.stunTimer -= dt;
+    return;
+  }
+
+  if (!isTutorialMode) {
+    if (w.boostTimer > 0) {
+      w.boostTimer -= dt;
+    } else if (!w.isOwner && !w.isSleepy) {
+      w.energyTimer -= dt;
+      if (w.energyTimer <= 0) {
+        w.isSleepy = true;
+      }
+    }
+  }
+
+  const stateMult = w.boostTimer > 0 ? 1.25 : (w.isSleepy ? 0.70 : 1.0);
+  const moveSpd = getWorkerMoveSpeed(w.stars) * stateMult * dt;
+
+  const canOrder = (w.role === 'receptionist' || w.role === 'owner') && !(isTutorialMode && tutorialStep === 3);
+  const canBrew  = w.role === 'barista'      || w.role === 'owner';
+  const canRun   = w.role === 'runner'       || w.role === 'owner';
 
   if (w.state === 'idle') {
-    // 1. Tuyến Phục vụ: Lấy món đang đặt trên Bàn Đảo mang giao cho khách
-    if (isWaiterRole) {
+    if (canRun) {
       const islandWithFood = islandCounters.find(ic => ic.heldOrder !== null && !workerEntities.some(other => other.targetIsland && other.targetIsland.id === ic.id && other.state === 'to_island_pick'));
       if (islandWithFood) {
         const frontCell = getIslandFrontCell(islandWithFood);
@@ -2540,26 +3478,27 @@ function updateSingleWorker(w, dt) {
           return;
         }
       }
+    }
 
-      // Đi ghi order khách mới ngồi xuống
+    if (canOrder) {
       const needOrd = activeOrders.find(o => o.state === 'need_order');
       if (needOrd) {
         const cust = customers.find(c => c.id === needOrd.customerId && c.state === 'waiting_order');
         if (cust && cust.seat) {
-          const path = findPathInsideCafe(w.col, w.row, cust.seat.col, cust.seat.row, true);
-          if (path) {
+          const service = findServiceSpotForCustomer(w, cust);
+          if (service) {
             needOrd.state = 'ordering';
             w.targetOrder = needOrd;
+            w.serviceSpot = service.spot;
             w.state = 'to_table_order';
-            w.path = path;
+            w.path = service.path;
             return;
           }
         }
       }
     }
 
-    // 2. Tuyến Pha chế: Nhận đơn cần pha tại máy trống
-    if (isBaristaRole) {
+    if (canBrew) {
       const brewOrd = activeOrders.find(o => o.state === 'need_brew');
       if (brewOrd) {
         const r = RECIPES.find(item => item.id === brewOrd.recipeId);
@@ -2570,6 +3509,7 @@ function updateSingleWorker(w, dt) {
           if (path) {
             brewOrd.state = 'brewing';
             brewOrd.machineId = freeMachine.id;
+            brewOrd.tapCount = 0;
             freeMachine.busyBy = w.staffId;
             w.targetOrder = brewOrd;
             w.targetMachine = freeMachine;
@@ -2583,9 +3523,8 @@ function updateSingleWorker(w, dt) {
     return;
   }
 
-  // Di chuyển theo đường đi
   if (w.path.length > 0) {
-    w.bobPhase += dt * 11;
+    w.bobPhase += dt * 11 * stateMult;
     const t = w.path[0];
     const dx = t.col - w.col, dy = t.row - w.row, dist = Math.hypot(dx, dy);
     if (Math.abs(dx - dy) > 0.01) w.facing = (dx - dy) >= 0 ? 1 : -1;
@@ -2594,14 +3533,35 @@ function updateSingleWorker(w, dt) {
     } else {
       w.col += (dx / dist) * moveSpd; w.row += (dy / dist) * moveSpd;
     }
+
+    if (w.carryingOrder && !isTutorialMode) {
+      const hitTrashIdx = floorTrash.findIndex(tr => Math.hypot(w.col - tr.col, w.row - tr.row) < 0.42);
+      if (hitTrashIdx !== -1) {
+        floorTrash.splice(hitTrashIdx, 1);
+        w.stunTimer = WORKER_STUN_DURATION;
+        w.path = [];
+        const droppedOrd = w.carryingOrder;
+        droppedOrd.state = 'need_brew';
+        droppedOrd.tapCount = 0;
+        w.carryingOrder = null;
+        w.targetIsland = null;
+        w.state = 'idle';
+        spawnFloatingText(w.col + 0.5, w.row + 0.5, '💥 Choáng 2s! Đổ đồ!', '#ff5252');
+        showToast('💥 Nhân viên dẫm rác té ngã (choáng 2s) làm đổ đồ! Bếp phải pha lại.');
+      }
+    }
     return;
   }
 
   w.bobPhase = 0;
 
-  // Thực hiện hành động tại điểm đến
   if (w.state === 'to_table_order') {
-    w.actionTimer = getWaiterOrderTime(w.stars);
+    const cust = customers.find(c => c.id === w.targetOrder?.customerId);
+    if (cust) {
+      const dx = cust.col - w.col, dy = cust.row - w.row;
+      if (Math.abs(dx - dy) > 0.01) w.facing = (dx - dy) >= 0 ? 1 : -1;
+    }
+    w.actionTimer = getWaiterOrderTime(w.stars) / stateMult;
     w.state = 'taking_order';
   } else if (w.state === 'taking_order') {
     w.actionTimer -= dt;
@@ -2610,19 +3570,26 @@ function updateSingleWorker(w, dt) {
       const cust = customers.find(c => c.id === ord?.customerId);
       if (ord) processCustomerOrderImmediate(cust, ord);
       w.targetOrder = null;
+      w.serviceSpot = null;
       w.state = 'idle';
     }
   } else if (w.state === 'to_machine') {
     const m = w.targetMachine;
+    const ord = w.targetOrder;
+    const r = RECIPES.find(item => item.id === ord?.recipeId);
     const def = m ? MACHINE_DEFS[m.type] : MACHINE_DEFS.espresso;
-    const tierMult = m ? (m.tier === 3 ? 0.52 : (m.tier === 2 ? 0.74 : 1.0)) : 1.0;
-    // TÍNH TỐC ĐỘ PHA CHẾ RIÊNG BIỆT THEO SỐ SAO CỦA CHÍNH NHÂN VIÊN ĐANG ĐỨNG MÁY!
-    const personalStaffMult = getBaristaBrewMult(w.stars);
-    const totalTime = Math.max(0.55, def.baseTime * tierMult * personalStaffMult);
+    const extraComplexityTime = r ? Math.max(0, (r.ings.length - 1) * 1.4) : 0;
+    const tierMult = m ? (m.tier === 3 ? 0.54 : (m.tier === 2 ? 0.75 : 1.0)) : 1.0;
+    const personalStaffMult = getBaristaBrewMult(w.stars) / stateMult;
+    const totalTime = Math.max(1.2, (def.baseTime + extraComplexityTime) * tierMult * personalStaffMult);
+
     w.actionTimer = totalTime;
     w.maxActionTimer = totalTime;
     w.state = 'brewing';
   } else if (w.state === 'brewing') {
+    if (isTutorialMode && tutorialStep === 4 && w.actionTimer < w.maxActionTimer * 0.45) {
+      return;
+    }
     w.actionTimer -= dt;
     if (w.actionTimer <= 0) {
       const ord = w.targetOrder;
@@ -2640,6 +3607,15 @@ function updateSingleWorker(w, dt) {
         w.targetIsland = nearestIc;
         w.state = 'to_island_drop';
         w.path = findPathInsideCafe(w.col, w.row, nearestIc.col, nearestIc.row, true) || [];
+      } else if (w.isOwner) {
+        const cust = customers.find(c => c.id === ord?.customerId && c.state === 'waiting_food');
+        const service = cust ? findServiceSpotForCustomer(w, cust) : null;
+        if (service) {
+          w.state = 'to_table_serve';
+          w.path = service.path;
+        } else {
+          w.state = 'waiting_island_space';
+        }
       } else {
         w.state = 'waiting_island_space';
       }
@@ -2657,6 +3633,16 @@ function updateSingleWorker(w, dt) {
       if (altIc) {
         w.targetIsland = altIc;
         w.path = findPathInsideCafe(w.col, w.row, altIc.col, altIc.row, true) || [];
+      } else if (w.isOwner && w.carryingOrder) {
+        const cust = customers.find(c => c.id === w.carryingOrder.customerId && c.state === 'waiting_food');
+        const service = cust ? findServiceSpotForCustomer(w, cust) : null;
+        if (service) {
+          w.targetIsland = null;
+          w.state = 'to_table_serve';
+          w.path = service.path;
+        } else {
+          w.state = 'waiting_island_space';
+        }
       } else {
         w.state = 'waiting_island_space';
       }
@@ -2667,6 +3653,13 @@ function updateSingleWorker(w, dt) {
       w.targetIsland = freeIc;
       w.state = 'to_island_drop';
       w.path = findPathInsideCafe(w.col, w.row, freeIc.col, freeIc.row, true) || [];
+    } else if (w.isOwner && w.carryingOrder) {
+      const cust = customers.find(c => c.id === w.carryingOrder.customerId && c.state === 'waiting_food');
+      const service = cust ? findServiceSpotForCustomer(w, cust) : null;
+      if (service) {
+        w.state = 'to_table_serve';
+        w.path = service.path;
+      }
     }
   } else if (w.state === 'to_island_pick') {
     const ic = w.targetIsland;
@@ -2675,10 +3668,11 @@ function updateSingleWorker(w, dt) {
       ic.heldOrder = null;
       w.targetIsland = null;
       const cust = customers.find(c => c.id === ord.customerId && c.state === 'waiting_food');
-      if (cust && cust.seat) {
+      const service = cust ? findServiceSpotForCustomer(w, cust) : null;
+      if (cust && service) {
         w.carryingOrder = ord;
         w.state = 'to_table_serve';
-        w.path = findPathInsideCafe(w.col, w.row, cust.seat.col, cust.seat.row, true) || [];
+        w.path = service.path;
       } else {
         removeOrder(ord.id);
         w.state = 'idle';
@@ -2691,6 +3685,8 @@ function updateSingleWorker(w, dt) {
     const ord = w.carryingOrder;
     const cust = customers.find(c => c.id === ord?.customerId);
     if (cust && cust.state === 'waiting_food') {
+      const dx = cust.col - w.col, dy = cust.row - w.row;
+      if (Math.abs(dx - dy) > 0.01) w.facing = (dx - dy) >= 0 ? 1 : -1;
       cust.hasFood = true;
       cust.state = 'eating';
       cust.stayTimer = 0;
@@ -2707,17 +3703,66 @@ function removeOrder(id) {
 }
 
 // --- CẬP NHẬT KHUNG HÌNH CHÍNH ---
-function update(dt) {
-  if (isDayEnded) return;
+let trashSpawnTimer = 18;
 
-  if (!placingItem && !isExpandMode) {
-    dayTimer += dt;
-    if (dayTimer >= DAY_DURATION_SEC) {
-      dayTimer = DAY_DURATION_SEC;
-      triggerEndOfDay();
-      return;
+function update(dt) {
+  if (isDayEnded || isOnHomeScreen) return;
+
+  if (isTutorialMode) {
+    updateTutorialPointerPosition();
+  }
+
+  // Đóng băng tuyệt đối mọi timer ngoài luồng hướng dẫn khi đang ở Tutorial Mode
+  if (!isTutorialMode) {
+    let modalNeedsRefresh = false;
+    quickOrders.forEach(ord => {
+      ord.items.forEach(it => {
+        if (it.state === 'brewing') {
+          it.timer -= dt;
+          if (it.timer <= 0) {
+            it.timer = 0;
+            it.state = 'done';
+            const m = machines.find(mac => mac.id === it.machineId);
+            if (m) {
+              m.busyBy = null;
+              machineBrewCounts[m.type] = (machineBrewCounts[m.type] || 0) + 1;
+            }
+            it.machineId = null;
+            modalNeedsRefresh = true;
+            showToast('✅ Đã pha xong 1 món vào hộp giao hàng!');
+          } else if (currentModalType === 'orders') {
+            modalNeedsRefresh = true;
+          }
+        }
+      });
+    });
+    if (quickOrders.length < 3) {
+      quickOrderRefreshTimer -= dt;
+      if (quickOrderRefreshTimer <= 0) {
+        const newOrd = createSingleQuickOrder();
+        if (newOrd) quickOrders.push(newOrd);
+        quickOrderRefreshTimer = 10.0;
+        if (currentModalType === 'orders') modalNeedsRefresh = true;
+      }
     }
-    updateHUD();
+    if (modalNeedsRefresh && currentModalType === 'orders') renderModalContent();
+
+    // Sinh rác ngẫu nhiên trên lối đi
+    trashSpawnTimer -= dt;
+    if (trashSpawnTimer <= 0) {
+      trashSpawnTimer = 26 + Math.random() * 12;
+      spawnRandomFloorTrash();
+    }
+
+    if (!placingItem && !isExpandMode) {
+      dayTimer += dt;
+      if (dayTimer >= DAY_DURATION_SEC) {
+        dayTimer = DAY_DURATION_SEC;
+        triggerEndOfDay();
+        return;
+      }
+      updateHUD();
+    }
   }
 
   for (let i = floatingTexts.length - 1; i >= 0; i--) {
@@ -2726,26 +3771,46 @@ function update(dt) {
     if (floatingTexts[i].life <= 0) floatingTexts.splice(i, 1);
   }
 
-  // Giữ 0.5s để di dời hoặc cất kho Bàn / Máy / Bàn Đảo
-  if (holdState.obj) {
+  // Giữ 0.5s để di dời / bán 50% / cất kho
+  if (holdState.obj && !isTutorialMode) {
     holdState.timer += dt;
     if (holdState.timer >= HOLD_DURATION) {
       if (holdState.kind === 'table') {
         const t = holdState.obj;
-        const hasGuest = t.seatIds.some(sId => seats.find(s => s.id === sId)?.occupiedBy !== null);
-        if (hasGuest) { holdState.obj = null; showToast('⚠️ Bàn đang có khách, không thể di dời!'); }
-        else if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí di dời!'); }
+        if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí thao tác di chuyển!'); }
         else {
           closeUpgradePopover();
           money -= 5;
+
+          let disturbedGuests = 0;
+          customers.forEach(guest => {
+            if (guest.tableId === t.id && ['walking_in', 'waiting_order', 'waiting_food', 'eating'].includes(guest.state)) {
+              disturbedGuests++;
+              const ordIdx = activeOrders.findIndex(o => o.customerId === guest.id);
+              if (ordIdx !== -1) activeOrders.splice(ordIdx, 1);
+              const startC = guest.seat ? guest.seat.col : Math.round(guest.col);
+              const startR = guest.seat ? guest.seat.row : Math.round(guest.row);
+              guest.seat = null;
+              guest.tableId = null;
+              guest.state = 'leaving';
+              guest.speechText = 'Đang ngồi mà dọn bàn à?!';
+              guest.speechTimer = 2.8;
+              const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
+              guest.path = [...(findPathInsideCafe(startC, startR, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+            }
+          });
+          if (disturbedGuests > 0) {
+            showToast('⚠️ Bàn đang có khách -> Khách bỏ đi & không tính tiền!');
+          }
+
           const tIdx = tables.findIndex(item => item.id === t.id);
           if (tIdx !== -1) tables.splice(tIdx, 1);
           for (let i = seats.length - 1; i >= 0; i--) if (seats[i].tableId === t.id) seats.splice(i, 1);
 
           placingItem = {
             kind: 'table', col: t.col, row: t.row, orientation: t.orientation, capacity: t.capacity,
-            tier: t.tier, tipAmount: t.tipAmount || 0, rareLeafDrop: t.rareLeafDrop || null, price: 5, isMoving: true, fromStorage: false,
-            originalState: { col: t.col, row: t.row, orientation: t.orientation, capacity: t.capacity, tier: t.tier, tipAmount: t.tipAmount || 0, rareLeafDrop: t.rareLeafDrop || null }
+            tier: t.tier, tipAmount: 0, rareLeafDrop: null, buyPrice: t.buyPrice || 100, price: 5, isMoving: true, fromStorage: false,
+            originalState: { col: t.col, row: t.row, orientation: t.orientation, capacity: t.capacity, tier: t.tier, tipAmount: 0, rareLeafDrop: null, buyPrice: t.buyPrice || 100 }
           };
           holdState.obj = null; isDragging = true;
           document.getElementById('controls').style.display = 'none';
@@ -2753,16 +3818,16 @@ function update(dt) {
         }
       } else if (holdState.kind === 'machine') {
         const m = holdState.obj;
-        if (m.busyBy !== null) { holdState.obj = null; showToast('⚠️ Máy đang pha chế, không thể di dời!'); }
-        else if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí di dời máy!'); }
+        if (m.busyBy !== null) { holdState.obj = null; showToast('⚠️ Máy đang pha chế, hãy đợi xong ly này!'); }
+        else if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí thao tác!'); }
         else {
           closeUpgradePopover();
           money -= 5;
           const mIdx = machines.findIndex(item => item.id === m.id);
           if (mIdx !== -1) machines.splice(mIdx, 1);
           placingItem = {
-            kind: 'machine', origId: m.id, type: m.type, col: m.col, row: m.row, tier: m.tier, price: 5, isMoving: true, fromStorage: false,
-            originalState: { id: m.id, type: m.type, col: m.col, row: m.row, tier: m.tier }
+            kind: 'machine', origId: m.id, type: m.type, col: m.col, row: m.row, tier: m.tier, buyPrice: m.buyPrice || 150, price: 5, isMoving: true, fromStorage: false,
+            originalState: { id: m.id, type: m.type, col: m.col, row: m.row, tier: m.tier, buyPrice: m.buyPrice || 150 }
           };
           holdState.obj = null; isDragging = true;
           document.getElementById('controls').style.display = 'none';
@@ -2771,15 +3836,15 @@ function update(dt) {
       } else if (holdState.kind === 'island') {
         const ic = holdState.obj;
         if (ic.heldOrder !== null) { holdState.obj = null; showToast('⚠️ Bàn đảo đang có món chờ giao!'); }
-        else if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí di dời bàn đảo!'); }
+        else if (money < 5) { holdState.obj = null; showToast('⚠️ Cần 5 Xu phí thao tác!'); }
         else {
           closeUpgradePopover();
           money -= 5;
           const idx = islandCounters.findIndex(item => item.id === ic.id);
           if (idx !== -1) islandCounters.splice(idx, 1);
           placingItem = {
-            kind: 'island', origId: ic.id, col: ic.col, row: ic.row, frontDir: ic.frontDir, price: 5, isMoving: true, fromStorage: false,
-            originalState: { id: ic.id, col: ic.col, row: ic.row, frontDir: ic.frontDir }
+            kind: 'island', origId: ic.id, col: ic.col, row: ic.row, frontDir: ic.frontDir, buyPrice: ic.buyPrice || 140, price: 5, isMoving: true, fromStorage: false,
+            originalState: { id: ic.id, col: ic.col, row: ic.row, frontDir: ic.frontDir, buyPrice: ic.buyPrice || 140 }
           };
           holdState.obj = null; isDragging = true;
           document.getElementById('controls').style.display = 'none';
@@ -2793,7 +3858,7 @@ function update(dt) {
 
   for (let i = customers.length - 1; i >= 0; i--) {
     const c = customers[i];
-    if (c.speechTimer > 0) { c.speechTimer -= dt; if (c.speechTimer <= 0) c.speechText = null; }
+    if (c.speechTimer > 0 && !isTutorialMode) { c.speechTimer -= dt; if (c.speechTimer <= 0) c.speechText = null; }
 
     if (c.state === 'approaching_door') {
       c.bobPhase += dt * 10;
@@ -2826,7 +3891,7 @@ function update(dt) {
     } else if (c.state === 'waiting_outside') {
       const dx = c.targetStandCol - c.col;
       if (Math.abs(dx) > 0.02) { c.col += Math.sign(dx) * Math.min(Math.abs(dx), 1.4 * dt); }
-      if (c.isLeader) {
+      if (c.isLeader && !isTutorialMode) {
         c.waitTimer -= dt;
         if (c.waitTimer <= 0) {
           const qIdx = outsideQueue.indexOf(c.groupId);
@@ -2836,14 +3901,24 @@ function update(dt) {
         }
       }
     } else if (c.state === 'walking_in' || c.state === 'leaving') {
-      c.bobPhase += dt * 10;
+      const speedMult = c.isRunningAway ? 2.4 : 1.0;
+      c.bobPhase += dt * 10 * speedMult;
       const target = c.path[0];
       if (!target) {
         if (c.state === 'walking_in') {
-          c.state = 'waiting_order';
-          c.bobPhase = 0;
-          c.facing = (c.seat.dir === 'down' || c.seat.dir === 'left') ? -1 : 1;
-          activeOrders.push({ id: nextEntityId++, customerId: c.id, recipeId: c.desiredRecipe.id, isVip: c.isVip, state: 'need_order' });
+          const validSeat = c.seat && seats.find(s => s.id === c.seat.id);
+          if (!validSeat) {
+            c.state = 'leaving';
+            const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
+            c.path = [...(findPathInsideCafe(c.col, c.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+          } else {
+            c.col = validSeat.col;
+            c.row = validSeat.row;
+            c.state = 'waiting_order';
+            c.bobPhase = 0;
+            c.facing = (validSeat.dir === 'down' || validSeat.dir === 'left') ? -1 : 1;
+            activeOrders.push({ id: nextEntityId++, customerId: c.id, recipeId: c.desiredRecipe.id, isVip: c.isVip, state: 'need_order', tapCount: 0 });
+          }
         } else {
           customers.splice(i, 1);
         }
@@ -2851,25 +3926,65 @@ function update(dt) {
       }
       const dx = target.col - c.col, dy = target.row - c.row, dist = Math.hypot(dx, dy);
       if (Math.abs(dx - dy) > 0.01) c.facing = (dx - dy) >= 0 ? 1 : -1;
-      const spd = 1.35 * dt;
+      const spd = 1.35 * speedMult * dt;
       if (dist <= spd) { c.col = target.col; c.row = target.row; c.path.shift(); }
       else { c.col += (dx / dist) * spd; c.row += (dy / dist) * spd; }
+
+      if (!c.isRunningAway && !isTutorialMode) {
+        const hitTrash = floorTrash.find(tr => Math.hypot(c.col - tr.col, c.row - tr.row) < 0.42);
+        if (hitTrash) {
+          c.isRunningAway = true;
+          const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
+          if (c.state === 'walking_in') {
+            if (c.seat) c.seat.occupiedBy = null;
+            c.seat = null;
+            c.tableId = null;
+            c.state = 'leaving';
+            c.speechText = 'Quán bẩn quá, chạy lẹ!';
+            c.speechTimer = 2.8;
+            c.path = [...(findPathInsideCafe(c.col, c.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+            wakeOutsideQueue();
+          } else {
+            c.speechText = 'Suýt trượt ngã, chạy thôi!';
+            c.speechTimer = 2.8;
+          }
+        }
+      }
     } else if (c.state === 'waiting_order' || c.state === 'waiting_food') {
-      c.patienceLeft -= dt;
-      if (c.patienceLeft <= 0) {
+      const seatExists = c.seat && seats.some(s => s.id === c.seat.id);
+      if (!seatExists) {
         const ordIdx = activeOrders.findIndex(o => o.customerId === c.id);
         if (ordIdx !== -1) activeOrders.splice(ordIdx, 1);
-        if (c.seat) c.seat.occupiedBy = null;
+        c.seat = null;
+        c.tableId = null;
         c.state = 'leaving';
-        c.speechText = 'Phục vụ chậm quá, về thôi!';
-        c.speechTimer = 2.6;
         const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
-        c.path = [...(findPathInsideCafe(c.seat.col, c.seat.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
-        wakeOutsideQueue();
+        c.path = [...(findPathInsideCafe(c.col, c.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+        continue;
+      }
+
+      if (!isTutorialMode) {
+        c.patienceLeft -= dt;
+        if (c.patienceLeft <= 0) {
+          const wasOrdering = c.state === 'waiting_order';
+          const ordIdx = activeOrders.findIndex(o => o.customerId === c.id);
+          if (ordIdx !== -1) activeOrders.splice(ordIdx, 1);
+          const startC = c.seat ? c.seat.col : Math.round(c.col);
+          const startR = c.seat ? c.seat.row : Math.round(c.row);
+          if (c.seat) c.seat.occupiedBy = null;
+          c.seat = null;
+          c.tableId = null;
+          c.state = 'leaving';
+          c.speechText = wasOrdering ? 'Chờ mãi không ai ghi món!' : 'Pha lâu quá, về thôi!';
+          c.speechTimer = 2.6;
+          const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
+          c.path = [...(findPathInsideCafe(startC, startR, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+          wakeOutsideQueue();
+        }
       }
     } else if (c.state === 'eating') {
-      c.stayTimer += dt;
-      if (c.stayTimer === dt && Math.random() < 0.35) {
+      if (!isTutorialMode) c.stayTimer += dt;
+      if (c.stayTimer === dt && Math.random() < 0.35 && !isTutorialMode) {
         const ratio = getPriceRatioForRecipe(c.desiredRecipe.id);
         c.speechText = ratio > 1.15 ? pickRandom(EAT_QUOTES_PRICEY) : pickRandom(EAT_QUOTES_GOOD);
         c.speechTimer = 5.0;
@@ -2879,9 +3994,9 @@ function update(dt) {
         const r = c.desiredRecipe;
         const menuPrice = customPrices[r.id] || getRecipeRecommendedPrice(r);
         const ratio = getPriceRatioForRecipe(r.id);
-        const tableObj = tables.find(t => t.id === c.seat.tableId);
-        const bestWaiter = hiredStaff.filter(s => s.role === 'waiter').sort((a, b) => b.stars - a.stars)[0];
-        const waiterStars = bestWaiter ? bestWaiter.stars : 0;
+        const tableObj = tables.find(t => t.id === (c.tableId || c.seat?.tableId));
+        const bestRunner = hiredStaff.filter(s => s.role === 'runner').sort((a, b) => b.stars - a.stars)[0];
+        const runnerStars = bestRunner ? bestRunner.stars : 0;
 
         let finalCoins = menuPrice;
         let finalExp = r.isRareDish ? 38 : 18;
@@ -2897,7 +4012,7 @@ function update(dt) {
             finalCoins = Math.round(menuPrice * 2.5);
             const gBonus = tableObj && tableObj.tier >= 4 ? 2 : 1;
             gems += gBonus;
-            spawnFloatingText(c.seat.col + 0.5, c.seat.row + 0.5, `👑 +${finalCoins} Xu & +${gBonus} 💎!`, '#ffd54f');
+            spawnFloatingText(c.col + 0.5, c.row + 0.5, `👑 +${finalCoins} Xu & +${gBonus} 💎!`, '#ffd54f');
           } else {
             finalCoins = Math.round(menuPrice * 1.2);
             const leafId = pickRandom(RARE_LEAF_IDS);
@@ -2912,14 +4027,14 @@ function update(dt) {
             tableObj.tipAmount = (tableObj.tipAmount || 0) + tipVal;
           }
         } else {
-          spawnFloatingText(c.seat.col + 0.5, c.seat.row + 0.5, `+${finalCoins} Xu | +${finalExp} EXP`, '#ffeb3b');
+          spawnFloatingText(c.col + 0.5, c.row + 0.5, `+${finalCoins} Xu | +${finalExp} EXP`, '#ffeb3b');
           const patiencePct = c.patienceLeft / c.patienceMax;
-          if (tableObj && patiencePct >= 0.25 && ratio <= 1.45) {
+          if (tableObj && patiencePct >= 0.25 && ratio <= 1.45 && !isTutorialMode) {
             const baseTipChance = c.groupSize > 1 ? 0.18 : 0.12;
             const tableBonus = FURNITURE_TIERS[tableObj.tier || 1].tipBonus;
-            const waiterBonus = waiterStars * 0.01;
+            const runnerBonus = runnerStars * 0.01;
             const priceMult = ratio > 1.15 ? 0.5 : 1.0;
-            if (Math.random() < (baseTipChance + tableBonus + waiterBonus) * priceMult) {
+            if (Math.random() < (baseTipChance + tableBonus + runnerBonus) * priceMult) {
               const tipPct = c.groupSize > 1 ? 0.30 : 0.35;
               const tipVal = Math.max(3, Math.round(menuPrice * tipPct));
               tableObj.tipAmount = (tableObj.tipAmount || 0) + tipVal;
@@ -2930,14 +4045,20 @@ function update(dt) {
 
         money += finalCoins;
         dailyStats.revenue += finalCoins;
-        c.seat.occupiedBy = null;
+        const startC = c.seat ? c.seat.col : Math.round(c.col);
+        const startR = c.seat ? c.seat.row : Math.round(c.row);
+
+        if (c.seat) c.seat.occupiedBy = null;
+        c.seat = null;
+        c.tableId = null;
+
         addExp(finalExp);
         wakeOutsideQueue();
 
         c.state = 'leaving';
         c.speechText = null;
         const exitCol = Math.random() < 0.5 ? -1.5 : maxCol + 2.5;
-        c.path = [...(findPathInsideCafe(c.seat.col, c.seat.row, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
+        c.path = [...(findPathInsideCafe(startC, startR, DOOR_COL, 3) || []), { col: DOOR_COL, row: 1 }, { col: exitCol, row: 1 }];
       }
     }
   }
@@ -2970,11 +4091,14 @@ function drawEnvironment() {
   }
 
   if (placingItem) {
-    const limitC = maxCol - 2, limitR = maxRow - 2;
-    for (let r = 3; r <= limitR; r++) {
-      for (let c = 3; c <= limitC; c++) {
+    const minC = 2, maxC = maxCol - 1;
+    const minR = 3, maxR = maxRow - 1;
+    for (let r = minR; r <= maxR; r++) {
+      for (let c = minC; c <= maxC; c++) {
+        const isDoorMat = (c === DOOR_COL && r === 3);
         const isFrontZone = isCellInIslandFrontZone(c, r);
-        drawIsoPoly(c, r, c + 1, r + 1, isFrontZone ? 'rgba(244,67,54,0.28)' : 'rgba(255,255,255,0.1)', 'rgba(255,255,255,0.32)');
+        const cellFill = (isDoorMat || isFrontZone) ? 'rgba(244,67,54,0.28)' : 'rgba(255,255,255,0.1)';
+        drawIsoPoly(c, r, c + 1, r + 1, cellFill, 'rgba(255,255,255,0.32)');
       }
     }
     const fp = getPlacingFootprint(placingItem);
@@ -2989,7 +4113,7 @@ function drawEnvironment() {
 
   if (isExpandMode) {
     if (maxCol < MAX_LIMIT_COORD) drawIsoPoly(maxCol, 2, maxCol + 2, maxRow, 'rgba(255, 213, 79, 0.35)');
-    if (maxRow < MAX_LIMIT_COORD) drawIsoPoly(2, maxRow, maxCol, maxRow + 2, 'rgba(255, 213, 79, 0.35)');
+    if (maxRow < MAX_LIMIT_COORD + 1) drawIsoPoly(2, maxRow, maxCol, maxRow + 2, 'rgba(255, 213, 79, 0.35)');
   }
 
   drawIsoPoly(DOOR_COL + 0.1, 2.05, DOOR_COL + 0.9, 2.65, '#c62828', '#8e0000');
@@ -3013,13 +4137,23 @@ function drawFrontWallSpan(cStart, cEnd, wallH, thick) {
   ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 2 * camZoom; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
 }
 
-// VẼ BÀN ĐẢO TRUNG CHUYỂN CHUẨN ĐÚNG 1x1 Ô
+function drawFloorTrash(tr) {
+  const p = gridToScreen(tr.col + 0.5, tr.row + 0.5);
+  const cx = p.x, cy = p.y;
+  ctx.save();
+  ctx.fillStyle = 'rgba(93, 64, 55, 0.55)';
+  ctx.beginPath(); ctx.ellipse(cx, cy + 1, 10, 5, 0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(cx - 5, cy - 6, 8, 6, 2); ctx.fill(); ctx.stroke();
+  ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🥤', cx, cy - 7);
+  ctx.restore();
+}
+
 function drawIslandCounter(ic, alpha = 1) {
   ctx.save(); ctx.globalAlpha = alpha;
   const p = gridToScreen(ic.col + 0.5, ic.row + 0.5);
-  const cx = p.x;
-  const cy = p.y;
-  // Khối 1x1 ô chuẩn (rộng 22px, sâu 11px vừa khít bên trong 1 ô lưới TILE_W=56, TILE_H=28)
+  const cx = p.x, cy = p.y;
   drawIsoBox(cx, cy, 21, 10.5, 17, '#fffde7', '#6d4c41', '#4e342e', '#ffb300');
 
   if (ic.heldOrder) {
@@ -3050,7 +4184,6 @@ function drawIsoBox(cx, cy, w, d, h, topCol, leftCol, rightCol, strokeCol) {
   ctx.fillStyle = rightCol; ctx.fill(); ctx.stroke();
 }
 
-// VẼ MÁY ĐỘC LẬP TRÊN KỆ BÀN ĐẾ RIÊNG (1x1 Ô)
 function drawMachine(m, alpha = 1) {
   const p = gridToScreen(m.col + 0.5, m.row + 0.5);
   const baseCy = p.y;
@@ -3128,7 +4261,6 @@ function drawMachine(m, alpha = 1) {
     ctx.strokeStyle = '#d7ccc8'; ctx.strokeRect(cx - 5.5, cy - 20, 11, 11);
   }
 
-  // Số lượng nguyên liệu tồn kho (luôn hiển thị rõ ràng, không bị nhân viên đứng che)
   if (alpha === 1) {
     const stockCount = inventory[def.ingId] ?? 0;
     const pillBg = stockCount <= 0 ? '#e53935' : (stockCount <= 5 ? '#fb8c00' : 'rgba(255,255,255,0.95)');
@@ -3139,21 +4271,32 @@ function drawMachine(m, alpha = 1) {
     ctx.fillText(stockCount <= 0 ? '! 0' : `${stockCount}`, cx, baseCy + 7.5);
   }
 
-  // Vòng tròn tiến trình pha chế ở đỉnh máy
-  const brewingWorker = workerEntities.find(w => w.state === 'brewing' && w.targetMachine && w.targetMachine.id === m.id);
-  if (isBusy && brewingWorker) {
-    const maxT = brewingWorker.maxActionTimer || 2.0;
-    const progress = Math.max(0, Math.min(1, 1 - brewingWorker.actionTimer / maxT));
-    const ringY = cy - 29;
+  let progress = null;
+  if (isBusy) {
+    if (m.busyBy === 'quick_order') {
+      for (const ord of quickOrders) {
+        const it = ord.items.find(sub => sub.state === 'brewing' && sub.machineId === m.id);
+        if (it) { progress = Math.max(0, Math.min(1, 1 - it.timer / it.maxTimer)); break; }
+      }
+    } else {
+      const brewingWorker = workerEntities.find(w => w.state === 'brewing' && w.targetMachine && w.targetMachine.id === m.id);
+      if (brewingWorker) {
+        const maxT = brewingWorker.maxActionTimer || 2.0;
+        progress = Math.max(0, Math.min(1, 1 - brewingWorker.actionTimer / maxT));
+      }
+    }
+  }
 
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#00695c'; ctx.lineWidth = 1.4;
+  if (progress !== null) {
+    const ringY = cy - 29;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = m.busyBy === 'quick_order' ? '#ef6c00' : '#00695c'; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.arc(cx, ringY, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    ctx.strokeStyle = '#00e676'; ctx.lineWidth = 2.8;
+    ctx.strokeStyle = m.busyBy === 'quick_order' ? '#ffb300' : '#00e676'; ctx.lineWidth = 2.8;
     ctx.beginPath(); ctx.arc(cx, ringY, 7, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2); ctx.stroke();
 
     ctx.font = '8.5px sans-serif';
-    ctx.fillText(INGREDIENTS[def.ingId]?.icon || '☕', cx, ringY + 0.5);
+    ctx.fillText(m.busyBy === 'quick_order' ? '📦' : (INGREDIENTS[def.ingId]?.icon || '☕'), cx, ringY + 0.5);
   }
 
   ctx.restore();
@@ -3182,18 +4325,18 @@ function drawTable(t, alpha = 1) {
   if (t.rareLeafDrop) {
     const bob = Math.sin(Date.now() / 200) * 2.5;
     ctx.fillStyle = '#43a047'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(cx - 6, cy - 17 + bob, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx - 7, cy - 18 + bob, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('🌿', cx - 6, cy - 14 + bob);
+    ctx.fillText('🌿', cx - 7, cy - 15 + bob);
   }
 
   if (t.tipAmount > 0) {
     const bob = Math.sin(Date.now() / 220) * 2;
-    const tx = t.rareLeafDrop ? cx + 7 : cx;
+    const tx = t.rareLeafDrop ? cx + 8 : cx;
     ctx.fillStyle = '#ffca28'; ctx.strokeStyle = '#e65100'; ctx.lineWidth = 1.4;
-    ctx.beginPath(); ctx.arc(tx, cy - 16 + bob, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tx, cy - 17 + bob, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#bf360c'; ctx.font = 'bold 8px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('$', tx, cy - 13.5 + bob);
+    ctx.fillText('$', tx, cy - 14.5 + bob);
   }
   ctx.restore();
 }
@@ -3229,27 +4372,34 @@ function drawSpeechBubble(cx, topY, text, bg = '#fff', border = '#8d6e63', fg = 
   ctx.restore();
 }
 
-function drawPerson(col, row, shirt, pants, skin, hairColor, facing, bobPhase, isSeated, isVip, apronColor = null, carryRecipeId = null, waitText = null) {
+function drawPerson(col, row, shirt, pants, skin, hairColor, facing, bobPhase, isSeated, isVip, apronColor = null, carryRecipeId = null, statusText = null, isStunned = false, isBoosted = false) {
   const p = gridToScreen(col + 0.5, row + 0.5);
   const cx = p.x;
-  const bobY = !isSeated ? Math.abs(Math.cos(bobPhase)) * 2.5 : 0;
+  const bobY = !isSeated && !isStunned ? Math.abs(Math.cos(bobPhase)) * 2.5 : 0;
   const baseY = p.y + (isSeated ? -3 : 0) - bobY;
   const dir = facing || 1;
 
   ctx.save();
-  if (isVip) {
-    ctx.strokeStyle = '#ffd54f'; ctx.lineWidth = 2;
+  if (isVip || isBoosted) {
+    ctx.strokeStyle = isBoosted ? '#00e676' : '#ffd54f';
+    ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.ellipse(cx, p.y + 2, 13, 6, 0, 0, Math.PI * 2); ctx.stroke();
   }
 
   ctx.fillStyle = 'rgba(0,0,0,0.2)';
   ctx.beginPath(); ctx.ellipse(cx, p.y + 2, 10, 4.5, 0, 0, Math.PI * 2); ctx.fill();
 
+  if (isStunned) {
+    ctx.translate(cx, p.y - 4);
+    ctx.rotate((Math.PI / 2) * dir);
+    ctx.translate(-cx, -(p.y - 4));
+  }
+
   ctx.strokeStyle = pants; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
   ctx.beginPath();
   if (isSeated) { ctx.moveTo(cx - 2 * dir, baseY - 8); ctx.lineTo(cx + 6 * dir, baseY + 2); }
   else {
-    const sw = Math.sin(bobPhase) * 4;
+    const sw = isStunned ? 0 : Math.sin(bobPhase) * 4;
     ctx.moveTo(cx - 1.5, baseY - 11); ctx.lineTo(cx - 1.5 - sw, baseY - 1);
     ctx.moveTo(cx + 1.5, baseY - 11); ctx.lineTo(cx + 1.5 + sw, baseY - 1);
   }
@@ -3270,7 +4420,7 @@ function drawPerson(col, row, shirt, pants, skin, hairColor, facing, bobPhase, i
   ctx.fillStyle = hairColor;
   ctx.beginPath(); ctx.arc(cx, baseY - 33.2, 7.5, Math.PI * 0.9, Math.PI * 2.1); ctx.fill();
 
-  if (carryRecipeId) {
+  if (carryRecipeId && !isStunned) {
     const r = RECIPES.find(item => item.id === carryRecipeId);
     const icon = r ? INGREDIENTS[r.ings[0]]?.icon : '☕';
     ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ff8f00'; ctx.lineWidth = 1.3;
@@ -3279,15 +4429,20 @@ function drawPerson(col, row, shirt, pants, skin, hairColor, facing, bobPhase, i
     ctx.fillText(icon, cx + 9 * dir, baseY - 19);
   }
 
-  if (waitText) {
-    drawSpeechBubble(cx, baseY - 43, waitText, '#fff3e0', '#ef6c00', '#e65100');
+  ctx.restore();
+
+  if (isStunned) {
+    drawSpeechBubble(cx, p.y - 22, '💫 Choáng!', '#ffebee', '#e53935', '#b71c1c');
+  } else if (statusText) {
+    drawSpeechBubble(cx, baseY - 43, statusText, '#fff3e0', '#ef6c00', '#e65100');
   }
 
   if (isVip) {
+    ctx.save();
     ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('👑', cx, baseY - 42);
+    ctx.restore();
   }
-  ctx.restore();
 }
 
 function drawCustomer(c) {
@@ -3304,129 +4459,131 @@ function drawCustomer(c) {
   } else if ((c.state === 'approaching_door' || c.state === 'walking_in') && c.isLeader && c.groupSize > 1) {
     drawSpeechBubble(cx, topY, `👥 x${c.groupSize}`, '#ff9800', '#fff', '#fff');
   } else if (c.state === 'waiting_order' || c.state === 'waiting_food') {
-    const ratio = Math.max(0, c.patienceLeft / c.patienceMax);
-    const ringColor = ratio > 0.5 ? '#43a047' : (ratio > 0.25 ? '#fb8c00' : '#e53935');
+    const pct = Math.max(0, Math.min(1, c.patienceLeft / c.patienceMax));
+    const isOrderPhase = c.state === 'waiting_order';
+
     ctx.save();
-    ctx.fillStyle = c.state === 'waiting_order' ? '#fffde7' : '#fff';
-    ctx.strokeStyle = c.state === 'waiting_order' ? '#ff8f00' : '#8d6e63';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(cx, topY - 10, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = isOrderPhase ? '#1e88e5' : '#8d6e63'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(cx, topY - 8, 12.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
 
-    ctx.strokeStyle = ringColor; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cx, topY - 10, 8.2, -Math.PI / 2, -Math.PI / 2 + ratio * Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = isOrderPhase ? '#29b6f6' : (pct > 0.35 ? '#43a047' : '#e53935');
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, topY - 8, 9.5, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2); ctx.stroke();
 
-    const icon = c.state === 'waiting_order' ? '✋' : (c.desiredRecipe ? INGREDIENTS[c.desiredRecipe.ings[0]].icon : '☕');
-    ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(icon, cx, topY - 10);
+    ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const icon = isOrderPhase ? '✋' : (INGREDIENTS[c.desiredRecipe.ings[0]]?.icon || '☕');
+    ctx.fillText(icon, cx, topY - 7.5);
     ctx.restore();
+  } else if (c.state === 'eating') {
+    const icon = INGREDIENTS[c.desiredRecipe.ings[0]]?.icon || '☕';
+    drawSpeechBubble(cx, topY, `${icon} 😋`, '#e8f5e9', '#43a047', '#1b5e20');
   }
 }
 
 function render() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   drawEnvironment();
+  drawSolidWalls();
 
   const renderables = [];
-  function pushScaled(col, row, depth, fn) {
-    renderables.push({
-      depth,
-      draw: () => {
-        const p = gridToScreen(col + 0.5, row + 0.5);
-        ctx.save(); ctx.translate(p.x, p.y); ctx.scale(camZoom, camZoom); ctx.translate(-p.x, -p.y);
-        fn();
-        ctx.restore();
-      }
-    });
-  }
-
-  renderables.push({ depth: 2 + DOOR_ROW - 0.5, draw: () => drawSolidWalls() });
-
-  islandCounters.forEach(ic => pushScaled(ic.col, ic.row, ic.col + ic.row + 0.08, () => drawIslandCounter(ic, 1)));
-  // Máy được đẩy depth cao hơn huy hiệu số lượng một chút để nhân viên đứng sau/bên cạnh không che số lượng tồn kho
-  machines.forEach(m => pushScaled(m.col, m.row, m.col + m.row + 0.28, () => drawMachine(m, 1)));
-
+  floorTrash.forEach(tr => renderables.push({ type: 'trash', depth: tr.col + tr.row - 0.1, data: tr }));
+  islandCounters.forEach(ic => renderables.push({ type: 'island', depth: ic.col + ic.row, data: ic }));
+  machines.forEach(m => renderables.push({ type: 'machine', depth: m.col + m.row + 0.1, data: m }));
   seats.forEach(s => {
-    const t = tables.find(item => item.id === s.tableId);
-    pushScaled(s.col, s.row, s.col + s.row - 0.05, () => drawChair(s.col, s.row, s.dir, 1, t ? t.tier : 1));
+    const tbl = tables.find(t => t.id === s.tableId);
+    renderables.push({ type: 'chair', depth: s.col + s.row, data: s, tier: tbl ? tbl.tier : 1 });
+  });
+  tables.forEach(t => renderables.push({ type: 'table', depth: t.col + t.row, data: t }));
+
+  workerEntities.forEach(w => {
+    renderables.push({ type: 'worker', depth: w.col + w.row + 0.14, data: w });
   });
 
-  tables.forEach(t => pushScaled(t.col, t.row, t.col + t.row, () => drawTable(t, 1)));
+  customers.forEach(c => {
+    const isSeated = c.state === 'waiting_order' || c.state === 'waiting_food' || c.state === 'eating';
+    renderables.push({ type: 'customer', depth: c.col + c.row + (isSeated ? 0.15 : 0.1), data: c });
+  });
+
+  renderables.sort((a, b) => a.depth - b.depth);
+
+  renderables.forEach(item => {
+    if (item.type === 'trash') drawFloorTrash(item.data);
+    else if (item.type === 'island') drawIslandCounter(item.data, 1);
+    else if (item.type === 'machine') drawMachine(item.data, 1);
+    else if (item.type === 'chair') drawChair(item.data.col, item.data.row, item.data.dir, 1, item.tier);
+    else if (item.type === 'table') drawTable(item.data, 1);
+    else if (item.type === 'worker') {
+      const w = item.data;
+      const drawC = w.state === 'idle' ? w.col + w.idleOffsetCol : w.col;
+      const drawR = w.state === 'idle' ? w.row + w.idleOffsetRow : w.row;
+      let shirtCol = '#1565c0', apronCol = '#ffb300';
+      if (w.role === 'receptionist') { shirtCol = '#ec407a'; apronCol = '#ffffff'; }
+      else if (w.role === 'barista') { shirtCol = '#2e7d32'; apronCol = '#fff8e1'; }
+      else if (w.role === 'runner') { shirtCol = '#fb8c00'; apronCol = '#3e2723'; }
+      const statusTxt = w.isSleepy ? '💤 Ngủ gật!' : null;
+      drawPerson(drawC, drawR, shirtCol, '#263238', '#f5cba7', '#2b211e', w.facing, w.bobPhase, false, false, apronCol, w.carryingOrder ? w.carryingOrder.recipeId : null, statusTxt, w.stunTimer > 0, w.boostTimer > 0);
+    }
+    else if (item.type === 'customer') drawCustomer(item.data);
+  });
 
   if (placingItem) {
     if (placingItem.kind === 'island') {
-      pushScaled(placingItem.col, placingItem.row, placingItem.col + placingItem.row + 0.09, () => drawIslandCounter(placingItem, 0.78));
+      drawIslandCounter({ col: placingItem.col, row: placingItem.row, frontDir: placingItem.frontDir, heldOrder: null }, 0.85);
     } else if (placingItem.kind === 'machine') {
-      pushScaled(placingItem.col, placingItem.row, placingItem.col + placingItem.row + 0.30, () => drawMachine(placingItem, 0.78));
+      drawMachine({ type: placingItem.type, col: placingItem.col, row: placingItem.row, tier: placingItem.tier, busyBy: null }, 0.85);
     } else {
       const fp = getPlacingFootprint(placingItem);
-      pushScaled(placingItem.col, placingItem.row, placingItem.col + placingItem.row + 0.02, () => drawTable(placingItem, 0.78));
-      fp.seats.forEach(s => pushScaled(s.col, s.row, s.col + s.row - 0.04, () => drawChair(s.col, s.row, s.dir, 0.78, 1)));
+      fp.seats.forEach(s => drawChair(s.col, s.row, s.dir, 0.78, placingItem.tier));
+      drawTable({ col: placingItem.col, row: placingItem.row, capacity: placingItem.capacity, tier: placingItem.tier, tipAmount: 0 }, 0.85);
     }
   }
 
-  // Vẽ toàn bộ nhân viên đã thuê + Chủ quán (chỗ đứng chờ lệch nhẹ sang bên/sau để không che số lượng trên máy)
-  workerEntities.forEach(w => {
-    const drawCol = w.state === 'idle' ? w.col + w.idleOffsetCol : w.col;
-    const drawRow = w.state === 'idle' ? w.row + w.idleOffsetRow : w.row;
-    const shirt = w.isOwner ? '#4e342e' : (w.role === 'barista' ? '#263238' : '#1565c0');
-    const apron = w.isOwner ? '#ffffff' : (w.role === 'barista' ? '#00897b' : '#fffde7');
-    const waitMsg = w.state === 'waiting_island_space' ? '⏳ Đầy bàn đảo!' : null;
-
-    pushScaled(drawCol, drawRow, drawCol + drawRow + 0.14, () => {
-      drawPerson(drawCol, drawRow, shirt, '#212121', '#f8d5b8', '#2b211e', w.facing, w.bobPhase, false, false, apron, w.carryingOrder?.recipeId, waitMsg);
-    });
-  });
-
-  customers.forEach(c => pushScaled(c.col, c.row, c.col + c.row + 0.08, () => drawCustomer(c)));
-
-  renderables.sort((a, b) => a.depth - b.depth);
-  renderables.forEach(item => item.draw());
-
-  if (holdState.obj && holdState.timer > 0.08) {
+  if (holdState.obj && holdState.timer > 0.12) {
     const p = gridToScreen(holdState.obj.col + 0.5, holdState.obj.row + 0.5);
-    const progress = Math.min(holdState.timer / HOLD_DURATION, 1);
-    ctx.beginPath(); ctx.arc(p.x, p.y, 18 * camZoom, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
-    ctx.strokeStyle = '#ffca28'; ctx.lineWidth = 4 * camZoom; ctx.stroke();
+    const prog = Math.min(1, holdState.timer / HOLD_DURATION);
+    ctx.beginPath(); ctx.arc(p.x, p.y - 25, 13, -Math.PI / 2, -Math.PI / 2 + prog * Math.PI * 2);
+    ctx.strokeStyle = '#ffca28'; ctx.lineWidth = 4; ctx.stroke();
   }
 
   floatingTexts.forEach(ft => {
     const p = gridToScreen(ft.col, ft.row);
-    ctx.save(); ctx.globalAlpha = Math.min(1, ft.life / 0.5);
-    ctx.font = `bold ${Math.round(12 * camZoom)}px sans-serif`; ctx.textAlign = 'center';
-    ctx.strokeStyle = 'rgba(0,0,0,0.75)'; ctx.lineWidth = 3;
-    const y = p.y - 42 * camZoom - ft.offsetY * camZoom;
-    ctx.strokeText(ft.text, p.x, y); ctx.fillStyle = ft.color; ctx.fillText(ft.text, p.x, y);
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, ft.life));
+    ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+    ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 3;
+    ctx.strokeText(ft.text, p.x, p.y - 45 - ft.offsetY);
+    ctx.fillStyle = ft.color;
+    ctx.fillText(ft.text, p.x, p.y - 45 - ft.offsetY);
     ctx.restore();
   });
 }
 
-// --- VÒNG LẶP CHÍNH ---
+// --- VÒNG LẶP GAME ---
 let lastTime = performance.now();
 let autoSpawnTimer = 0;
 let nextSpawnDelay = 2.5;
 
 function computeNextSpawnDelay() {
   const ratio = getAverageMenuPriceRatio();
-  let priceFactor = 1.0;
-  if (ratio < 0.85) priceFactor = 0.78;
-  else if (ratio > 1.45) priceFactor = 2.2;
-  else if (ratio > 1.15) priceFactor = 1.4;
-
-  const base = Math.max(2.2, 10.5 / Math.max(2, seats.length * 0.65));
-  const burst = Math.random() < 0.28 ? 0.45 : 1.0;
-  return base * burst * priceFactor * (0.85 + Math.random() * 0.35);
+  let delay = Math.max(2.0, 5.8 - level * 0.035);
+  if (ratio < 0.85) delay *= 0.75;
+  else if (ratio > 1.45) delay *= 1.85;
+  else if (ratio > 1.15) delay *= 1.3;
+  return delay;
 }
 
 function gameLoop(now) {
   const dt = Math.min((now - lastTime) / 1000, 0.1);
   lastTime = now;
 
-  if (!isDayEnded) {
-    autoSpawnTimer += dt;
-    if (autoSpawnTimer >= nextSpawnDelay) {
-      autoSpawnTimer = 0;
-      nextSpawnDelay = computeNextSpawnDelay();
-      spawnCustomerWave();
+  if (!isOnHomeScreen && !isDayEnded) {
+    if (!isTutorialMode) {
+      autoSpawnTimer += dt;
+      if (autoSpawnTimer >= nextSpawnDelay) {
+        autoSpawnTimer = 0;
+        nextSpawnDelay = computeNextSpawnDelay();
+        spawnCustomerWave();
+      }
     }
     update(dt);
   }
@@ -3435,9 +4592,9 @@ function gameLoop(now) {
   requestAnimationFrame(gameLoop);
 }
 
-if (!loadGameState()) initDefaultCafe();
+// Khởi động vào Trang Chủ
+updateHomeScreenInfo();
 updateHUD();
-spawnCustomerWave();
 requestAnimationFrame(gameLoop);
 </script>
 </body>
